@@ -81,3 +81,4 @@
 - 2026-12-07T10:26Z R1c step 2: Backdrop kept opaque Unlit #F7F5EF, shrunk from scale 300 to 260 at (0,-30,-100); still encloses camera and room. Faint stock ghost in preview is the Specs see-through compositing, not the backdrop.
 - 2026-12-07T10:26Z R1c step 3: RoomRoot moved to (1.52,-30.65,-107.27), rot 33 deg X, scale 0.1; room spans ~77% of lens width, nothing clipped.
 - 2026-12-07T10:26Z R1c step 4: projection W1 511,375 / W2 617,303 / DOOR 445,181 / BACK 432,265 (960x540); frame markers W1,W2,DOOR within ~5 px by eye.
+- 2026-12-07T10:27Z R1c steps 5-6: 1-room.png captured but shows a ribbon because the saved scene has demoMode: true; two editor-code tries to switch it off did not find the input; frames 2-3 not captured (call budget). npm test 4/4.
