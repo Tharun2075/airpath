@@ -72,3 +72,4 @@
 - 2026-12-07T09:24:01Z B11d step 2: samewall take (demoMode true) recorded 22.0 s from Airpath Rec (index 2) to entry/takes/samewall.mp4; frames 6 s (loop by the window) and 18 s (air crosses the room) both 0 magenta px, clean by eye.
 - 2026-12-07T09:24:01Z B11d step 3: demoMode false, take hero, saved (Scene.scene checked); npm test 4/4.
 - 2026-12-07T09:25:36Z B11d step 4: cut rebuilt (edit.sh, captions.sh PASS 6/12, thumb 1280x720), airpath-cap.mp4 150.0 s; sheet-final.png 0 magenta px at 960 px, clean by eye.
+- 2026-12-07T09:29Z B11e: hero retake static (demo did not play after refresh, floor has gaps); old hero.mp4 overwritten; blocked, see jobs/B11e-report.md
