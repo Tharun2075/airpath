@@ -1,0 +1,55 @@
+{
+  "app": "airpath",
+  "kind": "SELL",
+  "status": "approved",
+  "version": 1,
+  "approved_by": "chair:5x-4",
+  "approved_at": "2026-12-07",
+  "method_run": "chair pick 2026-12-07: look step failed (gemini-web UI change); additive Specs display needs light hues only; air = pale sky, fresh path = mint, stale = warm grey",
+  "lane": {
+    "accent": "#1F6F8B",
+    "highlight": "#E39A4F"
+  },
+  "light": {
+    "bg": "#F7F5EF",
+    "surface": "#FCFBF7",
+    "ink": "#14120F",
+    "muted": "#5E5850",
+    "line": "#8F877B",
+    "accent": "#1F6F8B",
+    "tint": "#E2F0F5",
+    "highlight": "#E39A4F",
+    "success": "#2F6B3A",
+    "warn": "#8A5A00",
+    "error": "#B3261E"
+  },
+  "dark": {
+    "bg": "#0E1418",
+    "surface": "#172026",
+    "ink": "#F3F7F8",
+    "muted": "#A3B1B8",
+    "line": "#5C6B72",
+    "accent": "#9FD8F0",
+    "tint": "#1C3440",
+    "highlight": "#F2B77A",
+    "success": "#9CE8C4",
+    "warn": "#E7B65A",
+    "error": "#F08A80"
+  },
+  "chart": [
+    "#9FD8F0",
+    "#9CE8C4",
+    "#B8B0A6",
+    "#F2B77A",
+    "#C9B8F0"
+  ],
+  "type": {
+    "display": "Instrument Serif",
+    "body": "Geist",
+    "mono": "Geist Mono"
+  },
+  "motion": {},
+  "print": {},
+  "allow_external": [],
+  "tolerance_de00": 1.0
+}

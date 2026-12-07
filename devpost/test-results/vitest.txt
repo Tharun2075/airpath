@@ -1,0 +1,14 @@
+
+> test
+> vitest run
+
+
+ RUN  v3.2.7 /Users/thar/.workflow/scratch/contests/learn-ar-with-specs/airpath
+
+ ✓ tests/flow.test.ts (4 tests) 7ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  04:37:34
+   Duration  373ms (transform 31ms, setup 0ms, collect 29ms, tests 7ms, environment 2ms, prepare 73ms)
+

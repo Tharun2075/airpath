@@ -1,0 +1,11 @@
+{
+  "name": "airpath",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  }
+}
