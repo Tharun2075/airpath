@@ -1,0 +1,65 @@
+{
+  "step": "scripts",
+  "status": "partial",
+  "errors": ["Lens Studio RecompileTypeScriptTool timed out 3 times (LS reachable on 127.0.0.1:50040 but recompile never returned). Offline tsc 5 --noEmit -p tsconfig.json (same include set: LensifyTS declarations + Cache package sources + Assets) covers all 9 Airpath files: 0 errors, exit 0."],
+  "deviations": [
+    "Authored inline, no fan-out (60-call cap, previous agent context overflow).",
+    "Opening list full (3): user gets the chime only, no visual message.",
+    "AirpathPanelUI has no Frame and no switch label; it creates the UIKit Switch at runtime when modeSwitch is not wired.",
+    "AirpathPanelUI.setHint is a stub (no extra copy allowed).",
+    "startPreset defaults to 0 (None); set 2 for the demo shot.",
+    "Only colour literal: the vec4 built inside colour() in AirpathSceneContracts from Palette tokens."
+  ],
+  "retries": 3,
+  "recompile_status": "failed",
+  "lifecycle_gate": "passed",
+  "fanout": {"files_total": 9, "files_delegated": 0, "spawn_messages": 0, "inline_files": ["AirpathSceneContracts.ts","AirpathState.ts","AirpathAudio.ts","AirpathVoice.ts","AirpathOffViewCue.ts","AirpathFlowRenderer.ts","AirpathWallSpots.ts","AirpathPanelUI.ts","AirpathMain.ts"]},
+  "scripts": [
+    {"path": "Assets/Scripts/AirpathSceneContracts.ts", "role": "shared constants/spots/presets/colour()", "inputs": []},
+    {"path": "Assets/Scripts/AirpathState.ts", "role": "plain class: opening list", "inputs": []},
+    {"path": "Assets/Scripts/AirpathAudio.ts", "role": "sfx controller", "inputs": [{"name":"placeClip","type":"AudioTrackAsset"},{"name":"flowClip","type":"AudioTrackAsset"},{"name":"chimeClip","type":"AudioTrackAsset"},{"name":"sfxVolume","type":"number"}]},
+    {"path": "Assets/Scripts/AirpathVoice.ts", "role": "TTS verdict (silent fallback)", "inputs": [{"name":"tts","type":"TextToSpeechModule"},{"name":"audioOut","type":"AudioComponent"},{"name":"voiceName","type":"string"},{"name":"pace","type":"number"}]},
+    {"path": "Assets/Scripts/AirpathOffViewCue.ts", "role": "off-view arrow + chime", "inputs": [{"name":"camera","type":"Camera"},{"name":"arrow","type":"SceneObject"},{"name":"audio","type":"AirpathAudio"},{"name":"edgeRadiusCm","type":"number"},{"name":"halfFovDeg","type":"number"},{"name":"chimeCooldownS","type":"number"}]},
+    {"path": "Assets/Scripts/AirpathFlowRenderer.ts", "role": "MeshBuilder ribbons + stale cells", "inputs": [{"name":"ribbonMaterial","type":"Material"},{"name":"staleMaterial","type":"Material"},{"name":"ribbonHeightCm","type":"number"},{"name":"ribbonWidthCm","type":"number"},{"name":"reflowSeconds","type":"number"},{"name":"staleInsetCm","type":"number"}]},
+    {"path": "Assets/Scripts/AirpathWallSpots.ts", "role": "4 pinchable wall spots (IK Interactable)", "inputs": [{"name":"spotObjects","type":"SceneObject[]"},{"name":"markerMaterial","type":"Material"},{"name":"targetMaterial","type":"Material"},{"name":"targetSizeCm","type":"number"},{"name":"debugColliders","type":"boolean"}]},
+    {"path": "Assets/Scripts/AirpathPanelUI.ts", "role": "ui: verdict + honesty text, UIKit Switch", "inputs": [{"name":"modeSwitch","type":"Switch"},{"name":"verdictSize","type":"number"},{"name":"honestySize","type":"number"}]},
+    {"path": "Assets/Scripts/AirpathMain.ts", "role": "entry", "inputs": [{"name":"wallSpots","type":"AirpathWallSpots"},{"name":"renderer","type":"AirpathFlowRenderer"},{"name":"panel","type":"AirpathPanelUI"},{"name":"voice","type":"AirpathVoice"},{"name":"cue","type":"AirpathOffViewCue"},{"name":"audio","type":"AirpathAudio"},{"name":"room","type":"SceneObject"},{"name":"floorY","type":"number"},{"name":"startPreset","type":"number"},{"name":"speakVerdict","type":"boolean"},{"name":"debugColliders","type":"boolean"}]}
+  ],
+  "leaf_getters": {"AirpathMain": ["verdictText","openingCount","staleCellCount","pinchSpot(id)"], "AirpathPanelUI": ["verdictText","honestyText"]},
+  "wiring_manifest": {
+    "attach": [
+      {"script": "AirpathMain", "target": "AirpathRoom"},
+      {"script": "AirpathWallSpots", "target": "AirpathSpots", "note": "children Spot_N_Window, Spot_W_Window, Spot_E_Door, Spot_S_Door, each rotated so +Z faces into the room"},
+      {"script": "AirpathFlowRenderer", "target": "AirpathFlow"},
+      {"script": "AirpathPanelUI", "target": "AirpathPanel"},
+      {"script": "AirpathOffViewCue", "target": "AirpathCue", "note": "arrow = CueArrow, a child of the main Camera"},
+      {"script": "AirpathAudio", "target": "AirpathAudioHost", "create_child": true, "parent": "AirpathRoom"},
+      {"script": "AirpathVoice", "target": "AirpathVoiceHost", "create_child": true, "parent": "AirpathRoom"}
+    ],
+    "audio_components": [
+      {"host": "AirpathVoiceHost", "wire_to": "AirpathVoice.audioOut", "asset": null}
+    ],
+    "wires": [
+      {"script": "AirpathAudio", "input": "placeClip", "value": "Assets/GeneratedSFX/MarkerPlace.wav"},
+      {"script": "AirpathAudio", "input": "flowClip", "value": "Assets/GeneratedSFX/FlowWhoosh.wav"},
+      {"script": "AirpathAudio", "input": "chimeClip", "value": "Assets/GeneratedSFX/OffViewChime.wav"},
+      {"script": "AirpathVoice", "input": "tts", "value": "TextToSpeechModule asset (create if missing)"},
+      {"script": "AirpathWallSpots", "input": "spotObjects", "value": ["Spot_N_Window","Spot_W_Window","Spot_E_Door","Spot_S_Door"]},
+      {"script": "AirpathWallSpots", "input": "markerMaterial", "value": "unlit material"},
+      {"script": "AirpathWallSpots", "input": "targetMaterial", "value": "unlit transparent material"},
+      {"script": "AirpathFlowRenderer", "input": "ribbonMaterial", "value": "unlit transparent material"},
+      {"script": "AirpathFlowRenderer", "input": "staleMaterial", "value": "unlit transparent material"},
+      {"script": "AirpathOffViewCue", "input": "camera", "value": "Camera"},
+      {"script": "AirpathOffViewCue", "input": "arrow", "value": "CueArrow"},
+      {"script": "AirpathOffViewCue", "input": "audio", "value": "AirpathAudio component"},
+      {"script": "AirpathMain", "input": "wallSpots", "value": "AirpathWallSpots component"},
+      {"script": "AirpathMain", "input": "renderer", "value": "AirpathFlowRenderer component"},
+      {"script": "AirpathMain", "input": "panel", "value": "AirpathPanelUI component"},
+      {"script": "AirpathMain", "input": "voice", "value": "AirpathVoice component"},
+      {"script": "AirpathMain", "input": "cue", "value": "AirpathOffViewCue component"},
+      {"script": "AirpathMain", "input": "audio", "value": "AirpathAudio component"},
+      {"script": "AirpathMain", "input": "room", "value": "AirpathRoom"}
+    ],
+    "explicit_defaults": []
+  }
+}
