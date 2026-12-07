@@ -76,3 +76,4 @@
 - 2026-12-07T09:56Z R1 steps 1-2: room origin mapped; Assets/Scripts/RoomLayout.ts added as the only classroom layout source.
 - 2026-12-07T10:02Z R1 step 3: Classroom built (floor, 4 low walls 120 cm with real gaps, W1/W2 window frames, door frame, 12 desks, back-row tint) under RoomRoot at (0,-25,-100) scale 0.1; saved.
 - 2026-12-07T10:03Z R1 step 4 partial: Backdrop box added, stock room still visible; step 5-6 open (budget). npm test 4/4.
+- 2026-12-07T10:17Z R1b: backdrop box (Backdrop.mat #F7F5EF, two-sided) + RoomRoot moved in front of lens camera (pitch 33, yaw 40). Preview stays paused ('Rendering failed multiple times in a row') even after reset; framing unverified, no frames captured.
