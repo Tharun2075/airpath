@@ -6,12 +6,14 @@ import Event, { PublicApi } from "InteractionKit.lspkg/Utils/Event"
 import { Interactable } from "InteractionKit.lspkg/Components/Interaction/Interactable/Interactable"
 import { Palette } from "./Palette"
 import { SPOTS, colour } from "./AirpathSceneContracts"
+import { OPENINGS } from "./RoomLayout"
 
 interface SpotRig {
   id: string
   root: SceneObject
   outlineMat: Material | null
   targetMat: Material | null
+  frameMats: Material[]
   interactable: Interactable | null
   collider: ColliderComponent | null
   hovered: boolean
@@ -59,6 +61,7 @@ export class AirpathWallSpots extends BaseScriptComponent {
       if (!root) continue
       this.rigs.push(this.buildSpot(SPOTS[i].id, SPOTS[i].opening.kind === "door", root))
     }
+    this.bindRoomFrames()
     this.refreshColours()
     this.createEvent("OnStartEvent").bind(() => this.onStart())
   }
@@ -107,7 +110,7 @@ export class AirpathWallSpots extends BaseScriptComponent {
 
   private buildSpot(id: string, isDoor: boolean, root: SceneObject): SpotRig {
     const rig: SpotRig = {
-      id, root, outlineMat: null, targetMat: null, interactable: null, collider: null,
+      id, root, outlineMat: null, targetMat: null, frameMats: [], interactable: null, collider: null,
       hovered: false, active: false,
     }
     const s = this.targetSizeCm
@@ -147,8 +150,36 @@ export class AirpathWallSpots extends BaseScriptComponent {
     return rig
   }
 
+  /** The room's own frame pieces (W1_PostL, W1_Head, ...) share one cloned material per opening. */
+  private bindRoomFrames(): void {
+    const prefixes: { [spot: string]: string } = {}
+    for (const o of OPENINGS) prefixes[o.spot] = o.id + "_"
+    const found: SceneObject[] = []
+    const walk = (obj: SceneObject) => {
+      found.push(obj)
+      for (let i = 0; i < obj.getChildrenCount(); i++) walk(obj.getChild(i))
+    }
+    for (let i = 0; i < global.scene.getRootObjectsCount(); i++) walk(global.scene.getRootObject(i))
+    for (const rig of this.rigs) {
+      const prefix = prefixes[rig.id]
+      if (!prefix) continue
+      let mat: Material | null = null
+      for (const obj of found) {
+        if (obj.name.indexOf(prefix) !== 0) continue
+        const vis = obj.getComponent("Component.RenderMeshVisual") as RenderMeshVisual
+        if (!vis || !vis.mainMaterial) continue
+        if (!mat) {
+          mat = vis.mainMaterial.clone()
+          rig.frameMats.push(mat)
+        }
+        vis.mainMaterial = mat
+      }
+    }
+  }
+
   private refreshColours(): void {
     for (const rig of this.rigs) {
+      for (const m of rig.frameMats) this.paint(m, colour(rig.active ? Palette.accent : Palette.label))
       // Open = orange frame over an empty gap; closed = white frame with a solid pane. Hover only nudges the pane.
       if (rig.outlineMat) this.paint(rig.outlineMat, colour(rig.active ? Palette.accent : Palette.label))
       if (rig.targetMat) {
