@@ -16,7 +16,7 @@ function hex(h: string, a: number = 1): Colour {
 export const Palette = {
   ribbon: hex('#9FD8F0'),
   ribbonFlip: hex('#9CE8C4'),
-  stale: hex('#B8B0A6', 0.5),
+  stale: hex('#B8B0A6', 0.75),
   label: hex('#F3F7F8'),
   accent: hex('#F2B77A'),
 };
