@@ -115,3 +115,4 @@
 - 2026-12-07T12:50:25Z R5 hero: 4K take recorded (3840x2160 + 2220x2540 lens, 14 s, chip WINDOW ONLY); scene settles after the pinch by design; start found by first changed frame
 - 2026-12-07T12:52Z R5: flip 4K take recorded (22 s, 3840x2160 + 2220x2540 lens crop, 0 black segments, chip WINDOW + DOOR) OK
 - 2026-12-07T12:53Z R5: samewall 4K take recorded (24 s, 0 black segments, chip SAME-WALL WINDOWS then WINDOW + DOOR) OK
+- 2026-12-07T12:53Z R5: habits 4K take recorded (17 s, 0 black segments, camera motion via DemoTimeline, 314 unique frames)
