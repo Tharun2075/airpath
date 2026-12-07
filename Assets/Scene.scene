@@ -502,13 +502,15 @@
   Enabled: true
   ScriptAsset: !<reference> 5d0df6cb-2cf1-42eb-8254-70d4778ce7e8
   ScriptInputsDefault:
+    demoMode: true
+    take: true
     leadS: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      demoMode: true
-      take: samewall
+      demoMode: false
+      take: hero
       leadS: !<float> 1.000000
       main: !<MappingBased.AssignableType_1> 07614e2d-b22c-442f-8447-c2150c59dee4
       renderer: !<MappingBased.AssignableType_2> b74ac62b-2820-47a8-955e-26736f729436
