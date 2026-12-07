@@ -105,3 +105,4 @@
 - 2026-12-07T11:34:07Z R3d step 3: read 4 frames: open orange, closed white, legend readable, W1 loop stays at W1, fan crosses room, samewall W1+W2 one wall
 - 2026-12-07T11:34:07Z R3d step 4: cap heights at 1080: chip 52.2/52.2/53.4, verdict 29.7, legend 27.3, honesty 26.1; W1 loop to W2 105 px (960)
 - 2026-12-07T11:34:07Z R3d step 5: no fixes needed; demoMode false read back (Scene.scene:1026), npm test 9/9 pass
+- 2026-12-07T11:39:15Z R3e: recompiled after 7c636b0 (succeeded); retook 2-window (hero) and 4-samewall (samewall) into review/look2, chips match. Loop depth (crop px): W1 71.8 in 2c and 71.8 in 4c (0%); W2 54.6 raw (-24%), frame drawn 17% smaller (diag 114.7 vs 137.9) as it sits farther back, so scaled -8.6%. Loops at W1 and W2 are separate blobs. demoMode false read back; npm test 9/9.
