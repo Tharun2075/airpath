@@ -833,7 +833,6 @@
   ScriptInputsDefault:
     ribbonHeightCm: true
     reflowSeconds: true
-    staleInsetCm: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -843,7 +842,6 @@
       ribbonHeightCm: !<float> 100.000000
       ribbonWidthCm: !<float> 18.000000
       reflowSeconds: 0.600000
-      staleInsetCm: !<float> 3.000000
   ScriptTypes:
     "":
       {}
@@ -893,14 +891,15 @@
   ScriptAsset: !<reference> e5748237-813d-4c18-9ba6-cdaf7521fc0c
   ScriptInputsDefault:
     modeSwitch: true
-    verdictSize: true
+    textHalfWidthCm: true
     honestySize: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       modeSwitch: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
-      verdictSize: !<float> 48.000000
+      verdictSize: !<float> 30.000000
+      textHalfWidthCm: !<float> 13.000000
       honestySize: !<float> 32.000000
   ScriptTypes:
     "":

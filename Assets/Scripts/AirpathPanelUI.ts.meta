@@ -31,6 +31,7 @@
   ScriptInputsHidden:
     honestySize: false
     modeSwitch: false
+    textHalfWidthCm: false
     verdictSize: false
   ScriptTypesHidden:
     {}
@@ -43,11 +44,13 @@
   DefaultScriptInputs:
     - modeSwitch: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
       verdictSize: !<float> 48.000000
+      textHalfWidthCm: !<float> 13.000000
       honestySize: !<float> 32.000000
   ScriptTypes:
     -
       {}
   InputLines:
     - '// @input AssignableType_1 modeSwitch {"hint":"Optional UIKit Switch: off = window only, on = window + door. Created at start when empty."}'
-    - '// @input float verdictSize = 48 {"hint":"Verdict text size"}'
+    - '// @input float verdictSize = 30 {"hint":"Verdict text size"}'
+    - '// @input float textHalfWidthCm = 13 {"hint":"Half-width in cm of the text box; lines wrap inside it so the verdict stays in the panel"}'
     - '// @input float honestySize = 32 {"hint":"Honesty line text size"}'

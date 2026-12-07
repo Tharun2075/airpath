@@ -61,3 +61,4 @@
 - 2026-12-07T08:51Z B9 label retake: close pose (0,-12,-28), honesty line readable; verdict line cropped at panel edges
 - 2026-12-07T09:03Z B11a step 1: stale floor quads now full cell pitch (staleInsetCm removed); 960px frame shows one seamless grey area.
 - 2026-12-07T09:05Z B11a step 3: label retaken (8 s). Verdict size 30 (scene value was 48), text box 26 cm wide with wrap and vertical shrink; full verdict and honesty line readable at 6 s. takes/label.mp4
+- 2026-12-07T09:07:13Z B11a step 4: demoMode=false, take=hero, verdictSize 30 saved; npm test run. Samewall retake NOT done (budget): sides still magenta-purple in 6 s and 18 s frames; hero and flip frames clean.
