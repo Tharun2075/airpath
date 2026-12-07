@@ -1,5 +1,5 @@
 // AirpathFlowRenderer.ts - draws the flow ribbons (MeshBuilder strips) and the stale-floor patch.
-// @inputs: ribbonMaterial, staleMaterial (Material), ribbonHeightCm, ribbonWidthCm, reflowSeconds, staleInsetCm.
+// @inputs: ribbonMaterial, staleMaterial (Material), ribbonHeightCm, ribbonWidthCm, reflowSeconds.
 // Lives on AirpathFlow, a child of the room root at local origin (room centre, floor level).
 // Must not: compute flow (FlowModel does), choose words, or touch other script components.
 
@@ -31,10 +31,6 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
   @input
   @widget(new SliderWidget(0.1, 3, 0.1))
   reflowSeconds: number = 0.6
-
-  @input
-  @widget(new SliderWidget(0, 10, 0.5))
-  staleInsetCm: number = 3
 
   private ribbonVisuals: RenderMeshVisual[] = []
   private staleVisual: RenderMeshVisual | null = null
@@ -179,7 +175,7 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
       return
     }
     const mb = this.newBuilder()
-    const half = Math.max(1, (cellSizeM * 100) / 2 - this.staleInsetCm)
+    const half = (cellSizeM * 100) / 2 // full cell pitch: neighbours share edges, one seamless floor
     const verts: number[] = []
     const idx: number[] = []
     let k = 0
