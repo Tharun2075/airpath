@@ -77,3 +77,7 @@
 - 2026-12-07T10:02Z R1 step 3: Classroom built (floor, 4 low walls 120 cm with real gaps, W1/W2 window frames, door frame, 12 desks, back-row tint) under RoomRoot at (0,-25,-100) scale 0.1; saved.
 - 2026-12-07T10:03Z R1 step 4 partial: Backdrop box added, stock room still visible; step 5-6 open (budget). npm test 4/4.
 - 2026-12-07T10:17Z R1b: backdrop box (Backdrop.mat #F7F5EF, two-sided) + RoomRoot moved in front of lens camera (pitch 33, yaw 40). Preview stays paused ('Rendering failed multiple times in a row') even after reset; framing unverified, no frames captured.
+- 2026-12-07T10:20Z R1c step 1: render failure = Preview 1 device 'Horizontal' (mobile) -> InteractionKit ConfigurationValidator error, 'Rendering failed 5 times'. Fix: Preview 1 set to SPECS 27 Interactive (Sunlit Room source); lens runs, 0 errors.
+- 2026-12-07T10:26Z R1c step 2: Backdrop kept opaque Unlit #F7F5EF, shrunk from scale 300 to 260 at (0,-30,-100); still encloses camera and room. Faint stock ghost in preview is the Specs see-through compositing, not the backdrop.
+- 2026-12-07T10:26Z R1c step 3: RoomRoot moved to (1.52,-30.65,-107.27), rot 33 deg X, scale 0.1; room spans ~77% of lens width, nothing clipped.
+- 2026-12-07T10:26Z R1c step 4: projection W1 511,375 / W2 617,303 / DOOR 445,181 / BACK 432,265 (960x540); frame markers W1,W2,DOOR within ~5 px by eye.
