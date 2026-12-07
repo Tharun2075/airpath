@@ -1,6 +1,7 @@
 // AirpathVoice.ts - speaks the verdict through TextToSpeechModule into one AudioComponent.
 // @inputs: tts (TextToSpeechModule, optional), audioOut (AudioComponent, optional), voiceName, pace.
 // Must not: choose the words (Main passes FlowModel's verdict), or throw when TTS is unavailable (preview).
+// In the Lens Studio editor TTS raises a "Login to MyLenses" modal that blocks the preview, so it stays off there.
 
 @component
 export class AirpathVoice extends BaseScriptComponent {
@@ -40,6 +41,7 @@ export class AirpathVoice extends BaseScriptComponent {
     this.requests++
     print('[Airpath] speak "' + text + '"')
     if (!this.tts || !this.audioOut) return
+    if (global.deviceInfoSystem.isEditor()) return
     try {
       const opts = TextToSpeech.Options.create()
       opts.voiceName = this.voiceName

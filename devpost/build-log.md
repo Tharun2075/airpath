@@ -29,3 +29,5 @@
 - 2026-12-07T06:00Z B3 step 1: added the stock Unlit material and graph (Assets/Materials/UnlitBase.mat, unlit.graphShader) as the base for the five scene materials; not proven in the lens, because no preview frame could be captured.
 - 2026-12-07T06:00Z B3 blocked: a VoiceML "Login to MyLenses" pop-up (from AirpathVoice.js) covered the preview; after closing it and turning voice off, the hidden LensPreview tryScreenshot and the panel screenshot of the Headless Preview still time out or say "not rendering frames". Both allowed Lens Studio restarts used (05:40Z, 05:52Z). No takes recorded.
 - 2026-12-07T06:00Z B3 step 5: demoMode=false, take=hero, voice back on, project saved (Scene.scene shows demoMode: false); npm test 4/4.
+- 2026-12-07T06:23Z B4 step 0: Screen Recording GRANTED (screencapture shows real windows, not only wallpaper).
+- 2026-12-07T06:23Z B4 step 1: AirpathVoice.ts now skips TextToSpeech synthesize when deviceInfoSystem.isEditor() is true (the source of the "Login to MyLenses" pop-up); on Specs the voice still speaks. npm test 4/4.
