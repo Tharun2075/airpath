@@ -54,7 +54,8 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
       this.ribbonMat = this.ribbonMaterial.clone()
       this.paint(this.ribbonMat, colour(Palette.ribbon))
       this.ribbonFlipMat = this.ribbonMaterial.clone()
-      this.paint(this.ribbonFlipMat, colour(Palette.ribbonFlip))
+      // One ribbon colour in every state; the verdict line carries the flip.
+      this.paint(this.ribbonFlipMat, colour(Palette.ribbon))
     }
     if (this.staleMaterial) {
       this.staleMat = this.staleMaterial.clone()

@@ -76,8 +76,9 @@ function oppositeRibbons(room: Room, p: P, q: P): P[][] {
   const dx = q.x - p.x, dz = q.z - p.z;
   const len = Math.sqrt(dx * dx + dz * dz) || 1;
   const nx = -dz / len, nz = dx / len;
-  const spread = 1.6;
-  return [-1, -0.5, 0, 0.5, 1].map(f => {
+  const spread = 1.2;
+  // Centre ribbon first, then symmetric pairs, so a renderer that shows only the first 3 stays balanced.
+  return [0, -0.5, 0.5, -1, 1].map(f => {
     const pts: P[] = [];
     for (let k = 0; k <= STEPS; k++) {
       const s = k / STEPS;

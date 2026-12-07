@@ -4,6 +4,7 @@
 
 import { Colour } from "./Palette"
 import { DEFAULT_ROOM, Opening, Room, openingPosition } from "./FlowModel"
+import { OPENINGS as LAYOUT, Opening as LayoutOpening, ROOM } from "./RoomLayout"
 
 export const ROOM_CM = { w: 700, d: 600 }
 export const MODEL_ROOM: Room = DEFAULT_ROOM
@@ -32,11 +33,19 @@ export const NAMES = {
 export interface SpotDef { id: string; opening: Opening; label: string; objectName: string }
 
 // Order matters: AirpathWallSpots.spotObjects[] is wired in this order.
+// R2: spot ids stay, positions come only from RoomLayout.OPENINGS (one map here):
+// N_WIN -> W1, W_WIN -> W2 (both front S wall), E_DOOR -> DOOR (back N wall).
+// The old fourth spot (S_DOOR) is gone; its scene object is disabled.
+function spotFrom(o: LayoutOpening, label: string, objectName: string): SpotDef {
+  const along = o.wall === "N" || o.wall === "S" ? o.centre.x + ROOM.w / 2 : ROOM.d / 2 - o.centre.z
+  const len = o.wall === "N" || o.wall === "S" ? ROOM.w : ROOM.d
+  return { id: o.spot, opening: { wall: o.wall, t: along / len, kind: o.kind }, label, objectName }
+}
+
 export const SPOTS: SpotDef[] = [
-  { id: "N_WIN", opening: { wall: "N", t: 0.214, kind: "window" }, label: "North window", objectName: "Spot_N_Window" },
-  { id: "W_WIN", opening: { wall: "W", t: 0.583, kind: "window" }, label: "West window", objectName: "Spot_W_Window" },
-  { id: "E_DOOR", opening: { wall: "E", t: 0.25, kind: "door" }, label: "East door", objectName: "Spot_E_Door" },
-  { id: "S_DOOR", opening: { wall: "S", t: 0.643, kind: "door" }, label: "South door", objectName: "Spot_S_Door" },
+  spotFrom(LAYOUT[0], "Front window, left", "Spot_N_Window"),
+  spotFrom(LAYOUT[1], "Front window, right", "Spot_W_Window"),
+  spotFrom(LAYOUT[2], "Back door", "Spot_E_Door"),
 ]
 
 export const PRESET_WINDOW_ONLY: string[] = ["N_WIN"]

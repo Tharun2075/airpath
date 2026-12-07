@@ -85,11 +85,9 @@ export class DemoTimeline extends BaseScriptComponent {
         this.at(t, 3, "pinch E_DOOR", () => this.main.pinchSpot("E_DOOR"))
         break
       case "samewall":
-        // No two spots share a wall, so this take feeds the model directly and shows the result.
-        this.at(t, 0, "two windows N", () => this.show([
-          { wall: "N", t: 0.214, kind: "window" }, { wall: "N", t: 0.75, kind: "window" }]))
-        this.at(t, 10, "move one window to S", () => this.show([
-          { wall: "N", t: 0.214, kind: "window" }, { wall: "S", t: 0.75, kind: "window" }]))
+        // W1 and W2 share the front wall; the second beat swaps W2 for the back door.
+        this.at(t, 0, "two windows S", () => this.show([spotById("N_WIN")!.opening, spotById("W_WIN")!.opening]))
+        this.at(t, 10, "window + back door", () => this.show([spotById("N_WIN")!.opening, spotById("E_DOOR")!.opening]))
         break
       case "habits":
         this.at(t, -this.leadS, "pinch N_WIN+E_DOOR", () => {

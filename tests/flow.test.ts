@@ -34,3 +34,18 @@ describe('flow model', () => {
     expect(two.staleArea).toBeLessThan(one.staleArea);
   });
 });
+
+describe('room layout spots', () => {
+  it('front window + back door (the flip) gives crosses=true', async () => {
+    const { SPOTS } = await import('../Assets/Scripts/AirpathSceneContracts');
+    const win = SPOTS.find(s => s.id === 'N_WIN')!.opening;
+    const door = SPOTS.find(s => s.id === 'E_DOOR')!.opening;
+    expect(win.wall).toBe('S');
+    expect(door.wall).toBe('N');
+    const r = computeFlow(DEFAULT_ROOM, [win, door]);
+    expect(r.crosses).toBe(true);
+    expect(r.verdict).toBe(VERDICT_CROSS);
+    const one = computeFlow(DEFAULT_ROOM, [win]);
+    expect(r.staleArea).toBeLessThan(one.staleArea);
+  });
+});

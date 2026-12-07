@@ -1,6 +1,6 @@
-// AirpathWallSpots.ts - the four pinchable wall spots (window/door outlines + target quads).
+// AirpathWallSpots.ts - the three pinchable wall spots (window/door outlines + target quads).
 // Owns: per-spot visuals, colliders and Interactables, built as children of each wired spot object.
-// Expects: spotObjects[] wired in SPOTS order (N_WIN, W_WIN, E_DOOR, S_DOOR), each rotated so +Z faces into the room.
+// Expects: spotObjects[] wired in SPOTS order (N_WIN, W_WIN, E_DOOR; Spot_S_Door is disabled and ignored), each sitting on its RoomLayout opening and rotated so +Z faces into the room.
 // Must not: compute flow, hold the opening list, play sound, or show text.
 import Event, { PublicApi } from "InteractionKit.lspkg/Utils/Event"
 import { Interactable } from "InteractionKit.lspkg/Components/Interaction/Interactable/Interactable"
