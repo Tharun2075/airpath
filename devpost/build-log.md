@@ -119,3 +119,8 @@
 - 2026-12-07T12:54Z R5: label 4K take recorded (10 s, 0 black segments, chip WINDOW + DOOR); habits mid frame checked (turned-away hold, room off view, pointer shown, by design)
 - 2026-12-07T12:55Z R5: close 4K take recorded (12 s, 0 black segments, push-in via DemoTimeline, 301 unique frames, chip WINDOW + DOOR) OK
 - 2026-12-07T12:56Z R5 end: offscreen4k orig revert verified (usr true, scale 1, AA off, msaa OnlyWhenRequired); demoMode false saved; npm test 9/9 pass; temp raws removed.
+- 2026-12-07T12:59Z E1 step 1: voice lines 10 (Light blue) + 12 (nine of nine) remade with V1 eleven tts call (222 credits), old kept as 10.prev/12.prev; mix.sh -> vo3 112.69 s; asr check: 'Light blue is moving air', '9 out of 9, all pass'
+- 2026-12-07T12:59Z E1 step 2: vitest.txt regenerated from npm test (verbose, 9 passed); make_cards.py takes a scale arg, 4K cards in entry/edit/cards4k
+2026-12-07T13:03:45Z E1 step 3-4: shotlist4k.tsv fitted to vo3 (17 shots), edit4k.sh rendered entry/airpath-4k-raw.mp4 3840x2160 114.20 s (voice 112.69 s), -14 LUFS; midpoint chips checked, none contradicts its line
+- 2026-12-07T13:07Z E1 step 5: captions burned (house fast pipeline, FSK 1.4), check PASS 10/12; 1080p copy; thumbs 3840x2160 + 1280x720 from the flip take.
+- 2026-12-07T13:07Z E1 step 6: 16-frame sheet read; fix round 1: habits shot in point 0 -> 2.0 s (room was cut off at the start); re-render 114.20 s, check PASS again.

@@ -1,14 +1,22 @@
 
 > test
-> vitest run
+> vitest run --reporter=verbose
 
 
  RUN  v3.2.7 /Users/thar/.workflow/scratch/contests/learn-ar-with-specs/airpath
 
- ✓ tests/flow.test.ts (4 tests) 7ms
+ ✓ tests/flow.test.ts > flow model > opposite walls cross the middle 2ms
+ ✓ tests/flow.test.ts > flow model > same-wall openings loop in the front third, as far as one window does 6ms
+ ✓ tests/flow.test.ts > flow model > one opening gives stale area > 0 0ms
+ ✓ tests/flow.test.ts > flow model > two opposite openings give less stale area than one 0ms
+ ✓ tests/flow.test.ts > room layout spots > front window + back door (the flip) gives crosses=true 10ms
+ ✓ tests/flow.test.ts > window + door fan > draws 3-5 strands that spread across the room width 12ms
+ ✓ tests/flow.test.ts > window + door fan > strand body stays at desk height and ends at the openings 0ms
+ ✓ tests/flow.test.ts > state chip label > names the three takes 0ms
+ ✓ tests/flow.test.ts > window-only loop > stays in the front third and starts and ends at the window 2ms
 
  Test Files  1 passed (1)
-      Tests  4 passed (4)
-   Start at  04:37:34
-   Duration  373ms (transform 31ms, setup 0ms, collect 29ms, tests 7ms, environment 2ms, prepare 73ms)
+      Tests  9 passed (9)
+   Start at  13:59:22
+   Duration  397ms (transform 37ms, setup 0ms, collect 32ms, tests 33ms, environment 0ms, prepare 71ms)
 
