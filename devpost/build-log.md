@@ -75,3 +75,4 @@
 - 2026-12-07T09:29Z B11e: hero retake static (demo did not play after refresh, floor has gaps); old hero.mp4 overwritten; blocked, see jobs/B11e-report.md
 - 2026-12-07T09:56Z R1 steps 1-2: room origin mapped; Assets/Scripts/RoomLayout.ts added as the only classroom layout source.
 - 2026-12-07T10:02Z R1 step 3: Classroom built (floor, 4 low walls 120 cm with real gaps, W1/W2 window frames, door frame, 12 desks, back-row tint) under RoomRoot at (0,-25,-100) scale 0.1; saved.
+- 2026-12-07T10:03Z R1 step 4 partial: Backdrop box added, stock room still visible; step 5-6 open (budget). npm test 4/4.
