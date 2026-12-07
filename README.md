@@ -2,6 +2,8 @@
 
 A Specs lens that shows, roughly, where the air goes in a room when you open a window or a door.
 
+Video: (link to be added)
+
 ## The story
 
 Ms. Rao teaches 28 children in a cold classroom and can open only one or two windows.
@@ -33,8 +35,8 @@ The verdict is spoken and shown as text: "Air now crosses the room." or "Air loo
 
 ## Tests
 
-- Flow model unit tests (Vitest, 4 tests): `npm install && npm test`. Saved output: `devpost/test-results/vitest.txt`.
-- Tests: Vitest 4/4 + LEAF 0/6 (LEAF scenarios L1-L6, planned in `devpost/clad/plan.md`, not run yet: the Lens Studio preview hangs; see the build log).
+- Flow model tests (Vitest): 9 tests, all passing. Run them with `npm install && npm test`. Saved output: `devpost/test-results/vitest.txt`.
+- LEAF scenarios L1-L6 are planned in `devpost/clad/plan.md`; they were not run (see the build log).
 
 ## How it was built
 
