@@ -59,3 +59,4 @@
 - 2026-12-07T08:48Z B9 flip retaken (20 s): window + grey grid, door pinch at ~3 s, green ribbons cross N window to E door and the grey clears on that side; bands end at the walls.
 - 2026-12-07T08:49Z B9 samewall retake (22 s): top-down pose (-25,760,-150) sees N and S walls; two N windows make a short loop, at ~10 s one moves to S and the bands cross the room, ending at the walls.
 - 2026-12-07T08:51Z B9 label retake: close pose (0,-12,-28), honesty line readable; verdict line cropped at panel edges
+- 2026-12-07T09:03Z B11a step 1: stale floor quads now full cell pitch (staleInsetCm removed); 960px frame shows one seamless grey area.
