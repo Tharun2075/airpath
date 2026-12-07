@@ -25,8 +25,8 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
   ribbonHeightCm: number = 100
 
   @input
-  @widget(new SliderWidget(1, 20, 0.5))
-  ribbonWidthCm: number = 6
+  @widget(new SliderWidget(1, 40, 0.5))
+  ribbonWidthCm: number = 15
 
   @input
   @widget(new SliderWidget(0.1, 3, 0.1))
@@ -153,11 +153,15 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
       const nz = tx * half
       const u = pos.length > 1 ? i / (pos.length - 1) : 0
       const p = pos[i]
+      // X cross-section: a flat strip plus an upright strip, so the ribbon reads from any angle.
       verts.push(p.x + nx, p.y, p.z + nz, 0, 1, 0, u, 0)
       verts.push(p.x - nx, p.y, p.z - nz, 0, 1, 0, u, 1)
+      verts.push(p.x, p.y + half, p.z, -tz, 0, tx, u, 0)
+      verts.push(p.x, p.y - half, p.z, -tz, 0, tx, u, 1)
       if (i > 0) {
-        const k = (i - 1) * 2
-        idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3)
+        const k = (i - 1) * 4
+        idx.push(k, k + 4, k + 1, k + 1, k + 4, k + 5)
+        idx.push(k + 2, k + 6, k + 3, k + 3, k + 6, k + 7)
       }
     }
     if (idx.length === 0) return null
@@ -181,7 +185,7 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
     let k = 0
     for (const c of cells) {
       if (k + 4 > 65000) break
-      const p = modelToLocal(c, 1)
+      const p = modelToLocal(c, 4) // 4 cm up: clears the preview rug
       verts.push(p.x - half, p.y, p.z - half, 0, 1, 0, 0, 0)
       verts.push(p.x + half, p.y, p.z - half, 0, 1, 0, 1, 0)
       verts.push(p.x + half, p.y, p.z + half, 0, 1, 0, 1, 1)

@@ -42,3 +42,6 @@
 - 2026-12-07T07:48Z B5 step 2: frame shape 16:9 1920x1080, landscape preview letterboxed (crop 1584x680 from Airpath Rec, pad, scale).
 - 2026-12-07T07:48Z B5 step 3-4: hero.mp4 (11.97 s) and flip.mp4 (19.97 s) recorded from Airpath Rec only; room renders, no owner desktop, but no ribbons and no grey corner. Retake needed after the draw fix is proven. Other takes not recorded.
 - 2026-12-07T07:48Z B5 step 6: debug edits reverted, demoMode false saved, renderer fix committed. STATUS BLOCKED.
+- 2026-12-07T07:51Z B6 step 1: not run. The lens-studio MCP never connected this session (ECONNREFUSED, the session started while Lens Studio was closed); no runtime query was possible. Hypothesis not proven: flat 6 cm strips at 100 cm are seen edge-on from a camera near ribbon height (B5 flip-c.png shows only a thin line).
+- 2026-12-07T07:51Z B6 step 2 (code only): ribbons are now an X cross-section (flat strip plus upright strip, chosen as simpler than a camera-facing rebuild); ribbonWidthCm default 15, slider 1-40; stale patch lifted from 1 cm to 4 cm. Palette unchanged. npm test 4/4. Scene.scene still stores ribbonWidthCm 6, which must be set to 15 in the editor. Not seen in the renderer yet.
+- 2026-12-07T07:51Z B6 steps 3-6: not run (no takes without MCP). demoMode stays false as committed in B5.
