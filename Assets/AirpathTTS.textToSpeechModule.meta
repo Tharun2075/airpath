@@ -1,8 +1,8 @@
-- !<AssetImportMetadata/ea499462-a6b2-439a-8603-d729d23e9b75>
+- !<AssetImportMetadata/8d5adc5a-44f6-49e9-b22d-40b48e091dc2>
   ImportedAssetIds:
-    ShaderGraph: !<reference> 87fa881d-cdb1-4866-85e4-f4206b53fde7
-  ImporterName: ShaderGraphPassImporter
-  PrimaryAsset: !<reference> 87fa881d-cdb1-4866-85e4-f4206b53fde7
+    TextToSpeechModule: !<reference> b91027bc-4791-41d7-a06d-3172b9eae963
+  ImporterName: TextToSpeechModuleImporter
+  PrimaryAsset: !<reference> b91027bc-4791-41d7-a06d-3172b9eae963
   PackageType: NotAPackage
   LegacyPackagePolicy: ~
   ExtraData:

@@ -25,11 +25,16 @@
   VersionPrerelease: ""
   UpdateOrder: 0
   RunInEditor: false
-  ComponentUid: 00000000-0000-0000-0000-000000000000
+  ComponentUid: 00df2a73-3533-4a6d-952e-9671ca07202f
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
-    {}
+    arrow: false
+    audio: false
+    camera: false
+    chimeCooldownS: false
+    edgeRadiusCm: false
+    halfFovDeg: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -39,10 +44,19 @@
   Attachments:
     []
   DefaultScriptInputs:
-    -
-      {}
+    - camera: !<reference.Camera> 00000000-0000-0000-0000-000000000000
+      arrow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      audio: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      edgeRadiusCm: !<float> 14.000000
+      halfFovDeg: !<float> 17.000000
+      chimeCooldownS: !<float> 3.000000
   ScriptTypes:
     -
       {}
   InputLines:
-    []
+    - // @input Component.Camera camera
+    - // @input SceneObject arrow
+    - // @input AssignableType_1 audio
+    - '// @input float edgeRadiusCm = 14 {"widget":"slider", "min":5, "max":30, "step":1}'
+    - '// @input float halfFovDeg = 17 {"widget":"slider", "min":10, "max":45, "step":1}'
+    - '// @input float chimeCooldownS = 3 {"widget":"slider", "min":0.5, "max":10, "step":0.5}'

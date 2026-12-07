@@ -25,11 +25,15 @@
   VersionPrerelease: ""
   UpdateOrder: 0
   RunInEditor: false
-  ComponentUid: 00000000-0000-0000-0000-000000000000
+  ComponentUid: ed508299-4018-46d2-a288-64f91b5f56fd
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
-    {}
+    debugColliders: false
+    markerMaterial: false
+    spotObjects: false
+    targetMaterial: false
+    targetSizeCm: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -39,10 +43,18 @@
   Attachments:
     []
   DefaultScriptInputs:
-    -
-      {}
+    - spotObjects: !<reference.SceneObject[]>
+        []
+      markerMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      targetMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      targetSizeCm: !<float> 60.000000
+      debugColliders: false
   ScriptTypes:
     -
       {}
   InputLines:
-    []
+    - '// @input SceneObject[] spotObjects = {} {"hint":"Spot roots in SPOTS order: N window, W window, E door, S door"}'
+    - '// @input Asset.Material markerMaterial {"hint":"Unlit material for the window/door outline (cloned per spot)"}'
+    - '// @input Asset.Material targetMaterial {"hint":"Unlit transparent material for the pinch target (cloned per spot)"}'
+    - '// @input float targetSizeCm = 60 {"hint":"Pinch target size in cm", "widget":"slider", "min":30, "max":80, "step":1}'
+    - '// @input bool debugColliders {"hint":"Draw the spot colliders as wireframes"}'

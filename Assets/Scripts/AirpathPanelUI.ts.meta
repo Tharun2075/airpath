@@ -25,11 +25,13 @@
   VersionPrerelease: ""
   UpdateOrder: 0
   RunInEditor: false
-  ComponentUid: 00000000-0000-0000-0000-000000000000
+  ComponentUid: f404ca5e-9e0e-485f-a2d7-6826614de719
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
-    {}
+    honestySize: false
+    modeSwitch: false
+    verdictSize: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -39,10 +41,13 @@
   Attachments:
     []
   DefaultScriptInputs:
-    -
-      {}
+    - modeSwitch: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      verdictSize: !<float> 48.000000
+      honestySize: !<float> 32.000000
   ScriptTypes:
     -
       {}
   InputLines:
-    []
+    - '// @input AssignableType_1 modeSwitch {"hint":"Optional UIKit Switch: off = window only, on = window + door. Created at start when empty."}'
+    - '// @input float verdictSize = 48 {"hint":"Verdict text size"}'
+    - '// @input float honestySize = 32 {"hint":"Honesty line text size"}'

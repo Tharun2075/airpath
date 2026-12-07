@@ -25,11 +25,21 @@
   VersionPrerelease: ""
   UpdateOrder: 0
   RunInEditor: false
-  ComponentUid: 00000000-0000-0000-0000-000000000000
+  ComponentUid: 40f0f5c2-ab0c-415c-91c1-0cc8ab0b273c
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
-    {}
+    audio: false
+    cue: false
+    debugColliders: false
+    floorY: false
+    panel: false
+    renderer: false
+    room: false
+    speakVerdict: false
+    startPreset: false
+    voice: false
+    wallSpots: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -39,10 +49,29 @@
   Attachments:
     []
   DefaultScriptInputs:
-    -
-      {}
+    - wallSpots: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      renderer: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      panel: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      voice: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      cue: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      audio: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      room: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      floorY: !<float> -150.000000
+      startPreset: !<float> 0.000000
+      speakVerdict: true
+      debugColliders: false
   ScriptTypes:
     -
       {}
   InputLines:
-    []
+    - // @input AssignableType_1 wallSpots
+    - // @input AssignableType_2 renderer
+    - // @input AssignableType_3 panel
+    - // @input AssignableType_4 voice
+    - // @input AssignableType_5 cue
+    - // @input AssignableType_6 audio
+    - // @input SceneObject room
+    - '// @input float floorY = -150 {"hint":"Floor height (cm) relative to the head at start", "widget":"slider", "min":-200, "max":0, "step":1}'
+    - '// @input float startPreset {"hint":"Openings placed at start", "widget":"combobox", "values":[{"label":"None", "value":0}, {"label":"Window only", "value":1}, {"label":"Window + door", "value":2}]}'
+    - '// @input bool speakVerdict = true {"hint":"Speak the verdict with TTS"}'
+    - '// @input bool debugColliders {"hint":"Draw every collider under the room as a wireframe"}'

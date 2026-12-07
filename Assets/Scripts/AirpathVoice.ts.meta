@@ -25,11 +25,14 @@
   VersionPrerelease: ""
   UpdateOrder: 0
   RunInEditor: false
-  ComponentUid: 00000000-0000-0000-0000-000000000000
+  ComponentUid: becad530-86c2-4c18-9e1c-bf9812cdfba7
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
-    {}
+    audioOut: false
+    pace: false
+    tts: false
+    voiceName: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -39,10 +42,15 @@
   Attachments:
     []
   DefaultScriptInputs:
-    -
-      {}
+    - tts: !<reference.TextToSpeechModule> 00000000-0000-0000-0000-000000000000
+      audioOut: !<reference.AudioComponent> 00000000-0000-0000-0000-000000000000
+      voiceName: Sasha
+      pace: !<float> 100.000000
   ScriptTypes:
     -
       {}
   InputLines:
-    []
+    - // @input Asset.TextToSpeechModule tts
+    - // @input Component.AudioComponent audioOut
+    - '// @input string voiceName = "Sasha"'
+    - '// @input float pace = 100 {"widget":"slider", "min":75, "max":150, "step":5}'
