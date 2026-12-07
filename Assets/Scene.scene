@@ -1017,6 +1017,8 @@
     demoMode: true
     take: true
     leadS: true
+    fitScale: true
+    fitOffset: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -1032,8 +1034,8 @@
       room: !<reference.SceneObject> a0303034-ac7b-4bf7-a506-dc0ed7cbe7bc
       turnRoot: !<reference.SceneObject> 6afd8129-5bdd-4b63-b93c-38226d087201
       camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
-      fitScale: !<Vec3> {x: 0.670000, y: 1.000000, z: 0.840000}
-      fitOffset: !<Vec3> {x: -25.000000, y: 0.000000, z: -240.000000}
+      fitScale: !<Vec3> {x: 1.000000, y: 1.000000, z: 1.000000}
+      fitOffset: !<Vec3> {x: 0.000000, y: 0.000000, z: 0.000000}
   ScriptTypes:
     "":
       {}
@@ -1114,7 +1116,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 1.520000, y: -30.650000, z: -107.269997}
+    Position: {x: 0.000000, y: 8.600000, z: -147.800003}
     Rotation: {x: 33.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 0.100000, y: 0.100000, z: 0.100000}
     HasSegmentScaleCompensation: false
@@ -1587,7 +1589,7 @@
   Enabled: true
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 0.000000, y: -15.000000, z: -60.000000}
+    Position: {x: 0.000000, y: -21.000000, z: -60.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
