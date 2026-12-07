@@ -16,7 +16,11 @@ export class AirpathPanelUI extends BaseScriptComponent {
 
   @input
   @hint("Verdict text size")
-  verdictSize: number = 48
+  verdictSize: number = 30
+
+  @input
+  @hint("Half-width in cm of the text box; lines wrap inside it so the verdict stays in the panel")
+  textHalfWidthCm: number = 13
 
   @input
   @hint("Honesty line text size")
@@ -33,8 +37,8 @@ export class AirpathPanelUI extends BaseScriptComponent {
   private started = false
 
   onAwake(): void {
-    this.verdictTextComp = this.makeText("AirpathVerdict", new vec3(0, 6, 0), this.verdictSize)
-    this.honestyTextComp = this.makeText("AirpathHonesty", new vec3(0, -2, 0), this.honestySize)
+    this.verdictTextComp = this.makeText("AirpathVerdict", new vec3(0, 7, 0), this.verdictSize)
+    this.honestyTextComp = this.makeText("AirpathHonesty", new vec3(0, -3, 0), this.honestySize)
     if (this.honestyTextComp) this.honestyTextComp.text = HONESTY_TEXT
     this.createEvent("OnStartEvent").bind(() => this.onStart())
   }
@@ -109,6 +113,10 @@ export class AirpathPanelUI extends BaseScriptComponent {
       so.getTransform().setLocalPosition(pos)
       const t = so.createComponent("Component.Text") as Text
       t.size = size
+      const hw = this.textHalfWidthCm
+      t.worldSpaceRect = Rect.create(-hw, hw, -5, 5)
+      t.horizontalOverflow = HorizontalOverflow.Wrap
+      t.verticalOverflow = VerticalOverflow.Shrink
       t.horizontalAlignment = HorizontalAlignment.Center
       t.verticalAlignment = VerticalAlignment.Center
       t.textFill.color = colour(Palette.label)
