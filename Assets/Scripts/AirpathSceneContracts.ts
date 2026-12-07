@@ -14,6 +14,7 @@ export const RIBBON_Y_CM = 100
 export const MAX_OPENINGS = 3
 
 export const HONESTY_TEXT = "A rough guide, not a measurement."
+export const LEGEND_TEXT = "Orange frame = open · White frame = closed"
 
 export const NAMES = {
   room: "AirpathRoom",

@@ -25,7 +25,7 @@ export function stateLabel(openings: Opening[]): string {
   const doors = openings.filter((o) => o.kind === 'door').length;
   const wins = openings.length - doors;
   if (doors > 0) return wins > 0 ? 'WINDOW + DOOR' : 'DOOR ONLY';
-  if (wins > 1) return openings.every((o) => o.wall === openings[0].wall) ? 'TWO WINDOWS · SAME WALL' : 'TWO WINDOWS';
+  if (wins > 1) return openings.every((o) => o.wall === openings[0].wall) ? 'SAME-WALL WINDOWS' : 'TWO WINDOWS';
   return 'WINDOW ONLY';
 }
 

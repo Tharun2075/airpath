@@ -29,11 +29,11 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
-    chipSize: false
-    honestySize: false
+    chipTextSize: false
+    footTextSize: false
     modeSwitch: false
-    textHalfWidthCm: false
-    verdictSize: false
+    textColumnHalfCm: false
+    verdictTextSize: false
   ScriptTypesHidden:
     {}
   ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
@@ -44,16 +44,16 @@
     []
   DefaultScriptInputs:
     - modeSwitch: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
-      chipSize: !<float> 64.000000
-      verdictSize: !<float> 48.000000
-      textHalfWidthCm: !<float> 13.000000
-      honestySize: !<float> 32.000000
+      chipTextSize: !<float> 230.000000
+      verdictTextSize: !<float> 145.000000
+      textColumnHalfCm: !<float> 31.000000
+      footTextSize: !<float> 120.000000
   ScriptTypes:
     -
       {}
   InputLines:
     - '// @input AssignableType_1 modeSwitch {"hint":"Optional UIKit Switch: off = window only, on = window + door. Created at start when empty."}'
-    - '// @input float chipSize = 64 {"hint":"State chip text size (WINDOW ONLY / WINDOW + DOOR)"}'
-    - '// @input float verdictSize = 40 {"hint":"Verdict text size"}'
-    - '// @input float textHalfWidthCm = 13 {"hint":"Half-width in cm of the text box; lines wrap inside it so the verdict stays in the panel"}'
-    - '// @input float honestySize = 34 {"hint":"Honesty line text size"}'
+    - '// @input float chipTextSize = 230 {"hint":"State chip text size (WINDOW ONLY / WINDOW + DOOR)"}'
+    - '// @input float verdictTextSize = 145 {"hint":"Verdict text size"}'
+    - '// @input float textColumnHalfCm = 31 {"hint":"Half-width in cm of the text box; lines wrap inside it so the verdict stays in the panel"}'
+    - '// @input float footTextSize = 120 {"hint":"Honesty line text size"}'

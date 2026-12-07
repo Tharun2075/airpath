@@ -5,7 +5,7 @@
 import Event, { PublicApi } from "InteractionKit.lspkg/Utils/Event"
 import { Switch } from "UIKit.lspkg/Scripts/Components/Switch/Switch"
 import { Palette } from "./Palette"
-import { HONESTY_TEXT, colour } from "./AirpathSceneContracts"
+import { HONESTY_TEXT, LEGEND_TEXT, colour } from "./AirpathSceneContracts"
 
 @component
 export class AirpathPanelUI extends BaseScriptComponent {
@@ -16,19 +16,19 @@ export class AirpathPanelUI extends BaseScriptComponent {
 
   @input
   @hint("State chip text size (WINDOW ONLY / WINDOW + DOOR)")
-  chipSize: number = 64
+  chipTextSize: number = 230
 
   @input
   @hint("Verdict text size")
-  verdictSize: number = 40
+  verdictTextSize: number = 145
 
   @input
   @hint("Half-width in cm of the text box; lines wrap inside it so the verdict stays in the panel")
-  textHalfWidthCm: number = 13
+  textColumnHalfCm: number = 31
 
   @input
   @hint("Honesty line text size")
-  honestySize: number = 34
+  footTextSize: number = 120
 
   private modeEvt = new Event<boolean>()
   /** Fires when the user flips the switch: true = window + door. */
@@ -37,23 +37,26 @@ export class AirpathPanelUI extends BaseScriptComponent {
   private chipTextComp: Text | null = null
   private verdictTextComp: Text | null = null
   private honestyTextComp: Text | null = null
+  private legendTextComp: Text | null = null
   private currentVerdict = ""
   private lastMode = false
   private started = false
 
   onAwake(): void {
-    // Top to bottom: big state chip, verdict, honesty line, then the switch at y -10.
-    this.chipTextComp = this.makeText("AirpathStateChip", new vec3(0, 8, 0), this.chipSize, 3.5)
+    // Top to bottom, all below the room's front edge: big state chip, verdict, legend, honesty line. The switch sits off to the side.
+    this.chipTextComp = this.makeText("AirpathStateChip", new vec3(0, -1.35, 0), this.chipTextSize, 3.4)
     if (this.chipTextComp) {
       this.chipTextComp.textFill.color = colour(Palette.chipInk)
       const bg = this.chipTextComp.backgroundSettings
       bg.enabled = true
       bg.fill.color = colour(Palette.chipSurface)
-      bg.margins = Rect.create(1.2, 1.2, 0.5, 0.5)
+      bg.margins = Rect.create(1.2, 1.2, 0.4, 0.4)
       bg.cornerRadius = 0.8
     }
-    this.verdictTextComp = this.makeText("AirpathVerdict", new vec3(0, 2.5, 0), this.verdictSize, 2.5)
-    this.honestyTextComp = this.makeText("AirpathHonesty", new vec3(0, -3, 0), this.honestySize, 2)
+    this.verdictTextComp = this.makeText("AirpathVerdict", new vec3(0, -7.1, 0), this.verdictTextSize, 2.3)
+    this.legendTextComp = this.makeText("AirpathLegend", new vec3(0, -10.9, 0), this.footTextSize, 1.9)
+    if (this.legendTextComp) this.legendTextComp.text = LEGEND_TEXT
+    this.honestyTextComp = this.makeText("AirpathHonesty", new vec3(0, -14.3, 0), this.footTextSize, 1.9)
     if (this.honestyTextComp) this.honestyTextComp.text = HONESTY_TEXT
     this.createEvent("OnStartEvent").bind(() => this.onStart())
   }
@@ -65,7 +68,7 @@ export class AirpathPanelUI extends BaseScriptComponent {
       try {
         const so = global.scene.createSceneObject("AirpathModeSwitch")
         so.setParent(this.getSceneObject())
-        so.getTransform().setLocalPosition(new vec3(0, -10, 0))
+        so.getTransform().setLocalPosition(new vec3(48, -10, 0))
         this.modeSwitch = so.createComponent(Switch.getTypeName()) as Switch
         if (!this.modeSwitch.initialized) this.modeSwitch.initialize()
       } catch (e) {
@@ -139,7 +142,7 @@ export class AirpathPanelUI extends BaseScriptComponent {
       so.getTransform().setLocalPosition(pos)
       const t = so.createComponent("Component.Text") as Text
       t.size = size
-      const hw = this.textHalfWidthCm
+      const hw = this.textColumnHalfCm
       t.worldSpaceRect = Rect.create(-hw, hw, -halfHeightCm, halfHeightCm)
       t.horizontalOverflow = HorizontalOverflow.Wrap
       t.verticalOverflow = VerticalOverflow.Shrink

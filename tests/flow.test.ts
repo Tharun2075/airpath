@@ -82,7 +82,7 @@ describe('state chip label', () => {
     const win = { wall: 'S' as const, t: 0.2, kind: 'window' as const };
     expect(stateLabel([win])).toBe('WINDOW ONLY');
     expect(stateLabel([win, { wall: 'N' as const, t: 0.8, kind: 'door' as const }])).toBe('WINDOW + DOOR');
-    expect(stateLabel([win, { ...win, t: 0.7 }])).toBe('TWO WINDOWS · SAME WALL');
+    expect(stateLabel([win, { ...win, t: 0.7 }])).toBe('SAME-WALL WINDOWS');
     expect(stateLabel([win, { ...win, wall: 'E' as const }])).toBe('TWO WINDOWS');
     expect(stateLabel([])).toBe('');
   });

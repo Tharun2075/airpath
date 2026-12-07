@@ -97,3 +97,5 @@
 - 2026-12-07T11:10:38Z R3 step 1 fix: ClassDesk #5C6B72, ClassFloor/ClassBackRow #E2F0F5 written into the .mat files (editor save had not persisted them)
 - 2026-12-07T11:10:38Z R3 step 2: window+door fan 5 strands, body at 80 cm (just above 75 cm desks), ends snap to openings; ribbonHeightCm 80 in scene; 7 tests pass
 - 2026-12-07T11:14:33Z R3 step 3: state chip + shorter verdict + honesty line in code; frames show text far below target (chip ~17 px, verdict/honesty ~8 px at 1080p); look2 frames mislabelled (scene saves restart preview). Not finished.
+- 2026-12-07T11:18Z R3c step 2: window-only loop turns within front third and returns to W1; samewall gets two short loops; chip TWO WINDOWS · SAME WALL; tests 9/9.
+- 2026-12-07T11:26Z R3c steps 1+3+4: orange open / white closed frames with panes, legend line, text 2.5x (renamed size inputs), SAME-WALL WINDOWS chip

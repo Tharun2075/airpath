@@ -86,8 +86,8 @@ export class DemoTimeline extends BaseScriptComponent {
         break
       case "samewall":
         // W1 and W2 share the front wall; the second beat swaps W2 for the back door.
-        this.at(t, 0, "two windows S", () => this.show([spotById("N_WIN")!.opening, spotById("W_WIN")!.opening]))
-        this.at(t, 10, "window + back door", () => this.show([spotById("N_WIN")!.opening, spotById("E_DOOR")!.opening]))
+        this.at(t, 0, "two windows S", () => this.show(["N_WIN", "W_WIN"]))
+        this.at(t, 10, "window + back door", () => this.show(["N_WIN", "E_DOOR"]))
         break
       case "habits":
         this.at(t, -this.leadS, "pinch N_WIN+E_DOOR", () => {
@@ -115,7 +115,9 @@ export class DemoTimeline extends BaseScriptComponent {
     }
   }
 
-  private show(openings: Opening[]): void {
+  private show(ids: string[]): void {
+    const openings: Opening[] = ids.map((id) => spotById(id)!.opening)
+    if (this.main.wallSpots) this.main.wallSpots.setActive(ids)
     const r = computeFlow(MODEL_ROOM, openings, CELL_M)
     this.renderer.render(r, false)
     this.panel.setVerdict(r.verdict)

@@ -1873,16 +1873,19 @@
   ScriptAsset: !<reference> e5748237-813d-4c18-9ba6-cdaf7521fc0c
   ScriptInputsDefault:
     modeSwitch: true
-    textHalfWidthCm: true
-    honestySize: true
+    chipTextSize: true
+    verdictTextSize: true
+    textColumnHalfCm: true
+    footTextSize: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       modeSwitch: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
-      verdictSize: !<float> 30.000000
-      textHalfWidthCm: !<float> 13.000000
-      honestySize: !<float> 32.000000
+      chipTextSize: !<float> 230.000000
+      verdictTextSize: !<float> 145.000000
+      textColumnHalfCm: !<float> 31.000000
+      footTextSize: !<float> 120.000000
   ScriptTypes:
     "":
       {}

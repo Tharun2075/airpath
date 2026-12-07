@@ -149,9 +149,12 @@ export class AirpathWallSpots extends BaseScriptComponent {
 
   private refreshColours(): void {
     for (const rig of this.rigs) {
-      const lit = rig.hovered || rig.active
-      if (rig.outlineMat) this.paint(rig.outlineMat, colour(lit ? Palette.accent : Palette.label))
-      if (rig.targetMat) this.paint(rig.targetMat, colour(lit ? Palette.accent : Palette.label, rig.hovered ? 0.3 : 0.15))
+      // Open = orange frame over an empty gap; closed = white frame with a solid pane. Hover only nudges the pane.
+      if (rig.outlineMat) this.paint(rig.outlineMat, colour(rig.active ? Palette.accent : Palette.label))
+      if (rig.targetMat) {
+        const a = rig.active ? (rig.hovered ? 0.15 : 0) : rig.hovered ? 0.85 : 0.7
+        this.paint(rig.targetMat, colour(rig.active ? Palette.accent : Palette.label, a))
+      }
     }
   }
 
