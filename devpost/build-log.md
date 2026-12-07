@@ -18,3 +18,5 @@
 - 2026-12-07 05:01Z B1c restart 2: kill (SIGTERM) on Lens Studio pid 66425 did not end it after 60 s+; every MCP call (even listPreviews) now times out. Both allowed restarts used; no kill -9.
 - 2026-12-07 05:01Z B1c step 3: LEAF L1-L6 not run (preview hung). Step 4: stills not captured (preview hung).
 - 2026-12-07 05:01Z B1c step 5: removed unused Assets/unlit.graphShader (+meta, no references) and .virtual-scene.json (backups in ../jobs/b1c-backup/); README test line updated. Scene saved with AirpathMain startPreset=1 (window+door) from the preview check.
+- 2026-12-07T05:07Z B2 P1: AirpathMain startPreset set back to 0 and project saved (no permission dialog seen).
+- 2026-12-07T05:13Z B2 step 1: DemoTimeline.ts added on AirpathRoot (demoMode off by default; takes hero/flip/samewall/habits/label/close call AirpathMain.pinchSpot, or computeFlow + renderer for samewall); all 10 inputs wired; compiled; project saved.

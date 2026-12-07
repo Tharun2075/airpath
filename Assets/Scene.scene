@@ -234,6 +234,7 @@
   ScriptAsset: !<reference> a0d9fa3b-14b3-47cd-9054-ab1d99c0c1fe
   ScriptInputsDefault:
     floorY: true
+    startPreset: true
     speakVerdict: true
     debugColliders: true
   ScriptTypesDefault:
@@ -248,7 +249,7 @@
       audio: !<MappingBased.AssignableType_6> f1deea9b-0c47-43ac-9e3d-1e3708de77f2
       room: !<reference.SceneObject> a0303034-ac7b-4bf7-a506-dc0ed7cbe7bc
       floorY: !<float> -150.000000
-      startPreset: !<float> 1.000000
+      startPreset: !<float> 0.000000
       speakVerdict: true
       debugColliders: false
   ScriptTypes:
@@ -494,6 +495,34 @@
   Components:
     - !<own> ee4cd1a8-5b50-48c9-8d45-74a7c7ab52fb
     - !<own> f1ec19ea-a8da-47e5-b291-4cc01b1cc753
+- !<ScriptComponent/64779d1c-7c19-49e6-b61b-7ddf17b0d1ea>
+  PrefabRemaps:
+    []
+  Name: DemoTimeline
+  Enabled: true
+  ScriptAsset: !<reference> 5d0df6cb-2cf1-42eb-8254-70d4778ce7e8
+  ScriptInputsDefault:
+    demoMode: true
+    take: true
+    leadS: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      demoMode: false
+      take: hero
+      leadS: !<float> 1.000000
+      main: !<MappingBased.AssignableType_1> 07614e2d-b22c-442f-8447-c2150c59dee4
+      renderer: !<MappingBased.AssignableType_2> b74ac62b-2820-47a8-955e-26736f729436
+      panel: !<MappingBased.AssignableType_3> c739eb08-afcd-445e-94dc-939eb221c1e4
+      voice: !<MappingBased.AssignableType_4> a5f575ba-23ef-43b3-9f68-2faac76c4b63
+      cue: !<MappingBased.AssignableType_5> c4d6313a-8c9c-4906-85dd-ddded70c519b
+      room: !<reference.SceneObject> a0303034-ac7b-4bf7-a506-dc0ed7cbe7bc
+      turnRoot: !<reference.SceneObject> 6afd8129-5bdd-4b63-b93c-38226d087201
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/66ff60b5-ba29-43a5-bdaf-bc5a78edd120>
   PrefabRemaps:
     []
@@ -523,7 +552,7 @@
   Children:
     - !<own> a0303034-ac7b-4bf7-a506-dc0ed7cbe7bc
   Components:
-    []
+    - !<own> 64779d1c-7c19-49e6-b61b-7ddf17b0d1ea
 - !<ScriptComponent/7192c3a8-4dd3-4fd3-9616-1aeb3064497d>
   PrefabRemaps:
     []

@@ -1,0 +1,77 @@
+- !<AssetImportMetadata/dd1f8048-fcae-4091-a46c-b1327923f66e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 5d0df6cb-2cf1-42eb-8254-70d4778ce7e8
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 5d0df6cb-2cf1-42eb-8254-70d4778ce7e8
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 9eeb83e1-7185-476c-bb19-ede87ec94721
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/9eeb83e1-7185-476c-bb19-ede87ec94721>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 7464e738-c592-462e-a4eb-6a4bd4d8ae0e
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    camera: false
+    cue: false
+    demoMode: false
+    leadS: false
+    main: false
+    panel: false
+    renderer: false
+    room: false
+    take: false
+    turnRoot: false
+    voice: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - demoMode: false
+      take: hero
+      leadS: !<float> 1.000000
+      main: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      renderer: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      panel: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      voice: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      cue: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      room: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      turnRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input bool demoMode {"hint":"Play the demo take below instead of waiting for pinches"}'
+    - '// @input string take = "hero" {"widget":"combobox", "values":[{"label":"hero", "value":"hero"}, {"label":"flip", "value":"flip"}, {"label":"samewall", "value":"samewall"}, {"label":"habits", "value":"habits"}, {"label":"label", "value":"label"}, {"label":"close", "value":"close"}]}'
+    - '// @input float leadS = 1 {"hint":"Seconds to wait before t=0 of the take"}'
+    - // @input AssignableType_1 main
+    - // @input AssignableType_2 renderer
+    - // @input AssignableType_3 panel
+    - // @input AssignableType_4 voice
+    - // @input AssignableType_5 cue
+    - // @input SceneObject room
+    - '// @input SceneObject turnRoot {"hint":"Root moved for the habits turn and the close push-in (stands in for the head)"}'
+    - // @input SceneObject camera
