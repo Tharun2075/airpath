@@ -100,3 +100,4 @@
 - 2026-12-07T11:18Z R3c step 2: window-only loop turns within front third and returns to W1; samewall gets two short loops; chip TWO WINDOWS · SAME WALL; tests 9/9.
 - 2026-12-07T11:26Z R3c steps 1+3+4: orange open / white closed frames with panes, legend line, text 2.5x (renamed size inputs), SAME-WALL WINDOWS chip
 - 2026-12-07T11:29Z R3c: room frame pieces (W1_/W2_/DOOR_ posts, head, sill) now coloured orange open / white closed via one cloned material per opening; 1-room recaptured; takes 2-4 not recaptured (budget)
+- 2026-12-07T11:32:41Z R3d step 1: capture kit built in jobs/capture-kit (set.ts, grab.sh, README); tested on 1-room (demoMode false), index 2 shows Lens Studio
