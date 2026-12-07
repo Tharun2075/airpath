@@ -8,3 +8,4 @@
 - 2026-12-07 ~05:20 UTC: README.md for judges (story, how to open, 3 rules, honest limits, tests) and MIT LICENSE.
 - 2026-12-07 ~05:25 UTC: CLAD sfx step: MarkerPlace, FlowWhoosh, OffViewChime WAVs (peak -6 dBFS, no clipping), generator kept in devpost/clad/.
 - 2026-12-07 ~05:40 UTC: CLAD scripts step: 9 Airpath*.ts scripts; offline tsc 0 errors; editor recompile timed out 3x.
+- 2026-12-07 ~06:00 UTC: BLOCKED scene bootstrap: since 04:31 the Lens Studio editor refuses every scene change ("Invalid transition from Immutable to Mutable", raised after the TypeScript compile). Probe at ~06:00 still refused. No scene objects created, LEAF and shots not run. Needs one manual Lens Studio restart, then the bootstrap-scripts step, LEAF, and shots.

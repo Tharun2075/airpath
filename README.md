@@ -34,7 +34,7 @@ The verdict is spoken and shown as text: "Air now crosses the room." or "Air loo
 ## Tests
 
 - Flow model unit tests (Vitest, 4 tests): `npm install && npm test`. Saved output: `devpost/test-results/vitest.txt`.
-- In-lens tests (LEAF scenarios, run in the Lens Studio preview): saved output in `devpost/test-results/`.
+- In-lens tests (LEAF scenarios L1-L6, planned in `devpost/clad/plan.md`): not run yet; the scene is not assembled yet (see the build log).
 
 ## How it was built
 
