@@ -101,3 +101,7 @@
 - 2026-12-07T11:26Z R3c steps 1+3+4: orange open / white closed frames with panes, legend line, text 2.5x (renamed size inputs), SAME-WALL WINDOWS chip
 - 2026-12-07T11:29Z R3c: room frame pieces (W1_/W2_/DOOR_ posts, head, sill) now coloured orange open / white closed via one cloned material per opening; 1-room recaptured; takes 2-4 not recaptured (budget)
 - 2026-12-07T11:32:41Z R3d step 1: capture kit built in jobs/capture-kit (set.ts, grab.sh, README); tested on 1-room (demoMode false), index 2 shows Lens Studio
+- 2026-12-07T11:34:07Z R3d step 2: retook 2-window (hero), 3-window-door (flip), 4-samewall (samewall); chip text matches each name, first try
+- 2026-12-07T11:34:07Z R3d step 3: read 4 frames: open orange, closed white, legend readable, W1 loop stays at W1, fan crosses room, samewall W1+W2 one wall
+- 2026-12-07T11:34:07Z R3d step 4: cap heights at 1080: chip 52.2/52.2/53.4, verdict 29.7, legend 27.3, honesty 26.1; W1 loop to W2 105 px (960)
+- 2026-12-07T11:34:07Z R3d step 5: no fixes needed; demoMode false read back (Scene.scene:1026), npm test 9/9 pass
