@@ -26,7 +26,7 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
 
   @input
   @widget(new SliderWidget(1, 40, 0.5))
-  ribbonWidthCm: number = 15
+  ribbonWidthCm: number = 18
 
   @input
   @widget(new SliderWidget(0.1, 3, 0.1))
