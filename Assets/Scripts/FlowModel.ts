@@ -26,6 +26,24 @@ const SAMPLE_STEP = 0.1;  // dense sampling of the paths
 const WALL_BAND = 1.5;    // same-wall loops stay within this distance of the wall
 const MAX_OPENINGS = 3;
 const STEPS = 48;
+export const FAN_STRANDS = 5;     // window + door: strands in the fan
+export const RIBBON_LOW_CM = 80;  // strand body height: just over the 75 cm desk tops
+export const RIBBON_RAMP = 0.15;  // share of the path at each end used to climb to the opening
+
+/** Height (cm) of each of n ribbon points: the ends sit at the openings (aY, bY), the body
+ *  stays at lowCm so the strands sweep over the desks instead of arching up to the ceiling. */
+export function ribbonProfile(n: number, aY: number, bY: number, lowCm: number = RIBBON_LOW_CM): number[] {
+  const out: number[] = [];
+  const last = Math.max(1, n - 1);
+  const ease = (u: number) => u * u * (3 - 2 * u);
+  for (let i = 0; i < n; i++) {
+    const s = i / last;
+    if (s < RIBBON_RAMP) out.push(aY + (lowCm - aY) * ease(s / RIBBON_RAMP));
+    else if (s > 1 - RIBBON_RAMP) out.push(bY + (lowCm - bY) * ease((1 - s) / RIBBON_RAMP));
+    else out.push(lowCm);
+  }
+  return out;
+}
 
 interface P { x: number; z: number }
 
@@ -76,15 +94,18 @@ function oppositeRibbons(room: Room, p: P, q: P): P[][] {
   const dx = q.x - p.x, dz = q.z - p.z;
   const len = Math.sqrt(dx * dx + dz * dz) || 1;
   const nx = -dz / len, nz = dx / len;
-  const spread = 1.2;
+  const spread = room.width / 2.5; // outer strands reach across most of the room width
   // Centre ribbon first, then symmetric pairs, so a renderer that shows only the first 3 stays balanced.
-  return [0, -0.5, 0.5, -1, 1].map(f => {
+  return [0, -0.5, 0.5, -1, 1].slice(0, FAN_STRANDS).map(f => {
     const pts: P[] = [];
     for (let k = 0; k <= STEPS; k++) {
       const s = k / STEPS;
       const base = s < 0.5 ? lerpP(p, c, s * 2) : lerpP(c, q, (s - 0.5) * 2);
       const off = f * spread * Math.sin(Math.PI * s);
-      pts.push({ x: base.x + nx * off, z: base.z + nz * off });
+      pts.push({
+        x: clamp(base.x + nx * off, MARGIN, room.width - MARGIN),
+        z: clamp(base.z + nz * off, MARGIN, room.depth - MARGIN),
+      });
     }
     return pts;
   });

@@ -4,12 +4,12 @@
 // Must not: compute flow (FlowModel does), choose words, or touch other script components.
 
 import Event, { PublicApi } from "InteractionKit.lspkg/Utils/Event"
-import { FlowResult, FlowPoint, Cell } from "./FlowModel"
+import { FlowResult, FlowPoint, Cell, FAN_STRANDS, ribbonProfile } from "./FlowModel"
 import { Palette } from "./Palette"
 import { NAMES, colour, modelToLocal } from "./AirpathSceneContracts"
 import { OPENINGS } from "./RoomLayout"
 
-const MAX_RIBBONS = 3
+const MAX_RIBBONS = FAN_STRANDS
 
 @component
 export class AirpathFlowRenderer extends BaseScriptComponent {
@@ -23,7 +23,7 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
 
   @input
   @widget(new SliderWidget(40, 200, 5))
-  ribbonHeightCm: number = 100
+  ribbonHeightCm: number = 80
 
   @input
   @widget(new SliderWidget(1, 40, 0.5))
@@ -134,7 +134,7 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
   }
 
   /** Local-cm ribbon points: ends snap to the nearest opening centre (10 cm inside the wall), the
-   *  middle sags to ribbonHeightCm on a sine, so it stays low inside the room (80-150 cm). */
+   *  body stays at ribbonHeightCm (desk height) and climbs to the openings only near the ends. */
   private ribbonPoints(path: FlowPoint[]): vec3[] {
     const pos: vec3[] = path.map((p) => modelToLocal(p, this.ribbonHeightCm))
     const last = pos.length - 1
@@ -152,12 +152,8 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
     const b = snap(pos[last])
     pos[0] = a
     pos[last] = b
-    for (let i = 0; i <= last; i++) {
-      const s = last > 0 ? i / last : 0
-      const ends = a.y + (b.y - a.y) * s
-      const y = ends + (this.ribbonHeightCm - ends) * Math.sin(Math.PI * s)
-      pos[i] = new vec3(pos[i].x, Math.min(150, Math.max(80, y)), pos[i].z)
-    }
+    const ys = ribbonProfile(pos.length, a.y, b.y, this.ribbonHeightCm)
+    for (let i = 0; i <= last; i++) pos[i] = new vec3(pos[i].x, ys[i], pos[i].z)
     return pos
   }
 

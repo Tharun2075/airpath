@@ -1749,7 +1749,6 @@
   Enabled: true
   ScriptAsset: !<reference> accd6924-5d06-493c-95a7-d7f6e11276b5
   ScriptInputsDefault:
-    ribbonHeightCm: true
     reflowSeconds: true
   ScriptTypesDefault:
     {}
@@ -1757,7 +1756,7 @@
     "":
       ribbonMaterial: !<reference.Material> add467d0-666b-4cb8-9d38-b43ed811657c
       staleMaterial: !<reference.Material> e5de40d4-6895-4dce-9ddf-62bce1be89e4
-      ribbonHeightCm: !<float> 100.000000
+      ribbonHeightCm: !<float> 80.000000
       ribbonWidthCm: !<float> 18.000000
       reflowSeconds: 0.600000
   ScriptTypes:

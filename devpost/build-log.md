@@ -94,3 +94,5 @@
 - 2026-12-07T11:02Z R2b step 3: look-1 frames 1-room/2-window/3-window-door (+1c/2c/3c) from Airpath Rec; same framing in all three; full room, 2 windows + 1 door; UI toggle below room; frame 2 verdict caption overlaps room front edge; frame 3 ribbon strands rise to door-frame top.
 - 2026-12-07T11:02Z R2b step 4: temp audit print reverted, TS recompiled ok, demoMode false take hero read back from editor and in Scene.scene, npm test 5/5 pass.
 - 2026-12-07T11:09Z R3 step 1: desks dark.line #5C6B72, floor+back-row light.tint #E2F0F5, stale #B8B0A6 opaque (was alpha 0.75); Palette tokens desk/floor/chipSurface/chipInk added
+- 2026-12-07T11:10:38Z R3 step 1 fix: ClassDesk #5C6B72, ClassFloor/ClassBackRow #E2F0F5 written into the .mat files (editor save had not persisted them)
+- 2026-12-07T11:10:38Z R3 step 2: window+door fan 5 strands, body at 80 cm (just above 75 cm desks), ends snap to openings; ribbonHeightCm 80 in scene; 7 tests pass

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeFlow, DEFAULT_ROOM, VERDICT_CROSS } from '../Assets/Scripts/FlowModel';
+import { computeFlow, DEFAULT_ROOM, VERDICT_CROSS, FAN_STRANDS, RIBBON_LOW_CM, ribbonProfile } from '../Assets/Scripts/FlowModel';
 
 describe('flow model', () => {
   it('opposite walls cross the middle', () => {
@@ -47,5 +47,32 @@ describe('room layout spots', () => {
     expect(r.verdict).toBe(VERDICT_CROSS);
     const one = computeFlow(DEFAULT_ROOM, [win]);
     expect(r.staleArea).toBeLessThan(one.staleArea);
+  });
+});
+
+describe('window + door fan', () => {
+  const win = { wall: 'S' as const, t: 1.5 / 7, kind: 'window' as const };
+  const door = { wall: 'N' as const, t: 5.35 / 7, kind: 'door' as const };
+  const r = computeFlow(DEFAULT_ROOM, [win, door]);
+
+  it('draws 3-5 strands that spread across the room width', () => {
+    expect(r.paths.length).toBe(FAN_STRANDS);
+    expect(r.paths.length).toBeGreaterThanOrEqual(3);
+    expect(r.paths.length).toBeLessThanOrEqual(5);
+    const mids = r.paths.map(p => p[Math.floor(p.length / 2)].x);
+    expect(Math.max(...mids) - Math.min(...mids)).toBeGreaterThan(DEFAULT_ROOM.width * 0.5);
+    for (const p of r.paths) for (const q of p) {
+      expect(q.x).toBeGreaterThanOrEqual(0); expect(q.x).toBeLessThanOrEqual(DEFAULT_ROOM.width);
+      expect(q.z).toBeGreaterThanOrEqual(0); expect(q.z).toBeLessThanOrEqual(DEFAULT_ROOM.depth);
+    }
+  });
+
+  it('strand body stays at desk height and ends at the openings', () => {
+    const ys = ribbonProfile(49, 115, 100);
+    expect(ys[0]).toBe(115);
+    expect(ys[48]).toBe(100);
+    const body = ys.slice(8, 41);
+    expect(Math.max(...body)).toBeLessThanOrEqual(RIBBON_LOW_CM);
+    expect(RIBBON_LOW_CM).toBeLessThanOrEqual(80); // just over the 75 cm desks, under the 120 cm walls
   });
 });
