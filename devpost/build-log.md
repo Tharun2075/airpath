@@ -7,3 +7,4 @@
 - 2026-12-07 ~05:10 UTC: CLAD plan step -> devpost/clad/plan.md (9 scripts, 6 LEAF scenarios, 3 SFX). One-shot specs-experience-builder overflowed its context, so the build runs as separate CLAD steps.
 - 2026-12-07 ~05:20 UTC: README.md for judges (story, how to open, 3 rules, honest limits, tests) and MIT LICENSE.
 - 2026-12-07 ~05:25 UTC: CLAD sfx step: MarkerPlace, FlowWhoosh, OffViewChime WAVs (peak -6 dBFS, no clipping), generator kept in devpost/clad/.
+- 2026-12-07 ~05:40 UTC: CLAD scripts step: 9 Airpath*.ts scripts; offline tsc 0 errors; editor recompile timed out 3x.
