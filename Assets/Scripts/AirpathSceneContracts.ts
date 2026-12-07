@@ -13,7 +13,7 @@ export const SPOT_Y_CM = 120
 export const RIBBON_Y_CM = 100
 export const MAX_OPENINGS = 3
 
-export const HONESTY_TEXT = "A rough guide model, not a measurement."
+export const HONESTY_TEXT = "A rough guide, not a measurement."
 
 export const NAMES = {
   room: "AirpathRoom",

@@ -17,7 +17,16 @@ export interface FlowResult { paths: FlowPoint[][]; staleCells: Cell[]; staleAre
 
 export const DEFAULT_ROOM: Room = { width: 7, depth: 6 };
 export const VERDICT_CROSS = 'Air now crosses the room.';
-export const VERDICT_LOOP = 'Air loops back by the window; the back corner stays stale.';
+export const VERDICT_LOOP = 'Air loops at the window. The back stays stale.';
+
+/** Big state chip text for a set of openings: WINDOW ONLY, WINDOW + DOOR, or TWO WINDOWS. */
+export function stateLabel(openings: Opening[]): string {
+  if (openings.length === 0) return '';
+  const doors = openings.filter((o) => o.kind === 'door').length;
+  const wins = openings.length - doors;
+  if (doors > 0) return wins > 0 ? 'WINDOW + DOOR' : 'DOOR ONLY';
+  return wins > 1 ? 'TWO WINDOWS' : 'WINDOW ONLY';
+}
 
 const MARGIN = 0.2;       // points stay at least this far from the walls
 const REACH = 0.9;        // a cell is fresh when a path point is this close

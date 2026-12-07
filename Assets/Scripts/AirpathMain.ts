@@ -2,7 +2,7 @@
 // Owns: the AirpathState instance and the refresh pipeline.
 // Expects: wallSpots, renderer, panel, voice, cue, audio, room wired by the bootstrap step.
 // Must not: create text or UIKit (panel owns that), build spot visuals, or invent copy.
-import { computeFlow, FlowResult } from "./FlowModel"
+import { computeFlow, FlowResult, stateLabel } from "./FlowModel"
 import { AirpathState } from "./AirpathState"
 import {
   MODEL_ROOM, CELL_M, SPOT_Y_CM, MAX_OPENINGS, SPOTS,
@@ -117,6 +117,7 @@ export class AirpathMain extends BaseScriptComponent {
     if (this.wallSpots) this.wallSpots.setActive(this.state.activeSpotIds())
     if (this.panel) {
       this.panel.setVerdict(verdict)
+      this.panel.setChip(stateLabel(openings))
       this.panel.setMode(flipped)
     }
     if (verdict !== this.lastVerdict) {

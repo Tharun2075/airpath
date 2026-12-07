@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeFlow, DEFAULT_ROOM, VERDICT_CROSS, FAN_STRANDS, RIBBON_LOW_CM, ribbonProfile } from '../Assets/Scripts/FlowModel';
+import { computeFlow, DEFAULT_ROOM, VERDICT_CROSS, FAN_STRANDS, RIBBON_LOW_CM, ribbonProfile, stateLabel } from '../Assets/Scripts/FlowModel';
 
 describe('flow model', () => {
   it('opposite walls cross the middle', () => {
@@ -74,5 +74,15 @@ describe('window + door fan', () => {
     const body = ys.slice(8, 41);
     expect(Math.max(...body)).toBeLessThanOrEqual(RIBBON_LOW_CM);
     expect(RIBBON_LOW_CM).toBeLessThanOrEqual(80); // just over the 75 cm desks, under the 120 cm walls
+  });
+});
+
+describe('state chip label', () => {
+  it('names the three takes', () => {
+    const win = { wall: 'S' as const, t: 0.2, kind: 'window' as const };
+    expect(stateLabel([win])).toBe('WINDOW ONLY');
+    expect(stateLabel([win, { wall: 'N' as const, t: 0.8, kind: 'door' as const }])).toBe('WINDOW + DOOR');
+    expect(stateLabel([win, { ...win, t: 0.7 }])).toBe('TWO WINDOWS');
+    expect(stateLabel([])).toBe('');
   });
 });

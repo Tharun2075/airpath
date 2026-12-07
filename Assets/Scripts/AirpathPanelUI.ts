@@ -1,4 +1,4 @@
-// AirpathPanelUI.ts - the only UI module: verdict line, honesty line, and the window/window+door switch.
+// AirpathPanelUI.ts - the only UI module: state chip, verdict line, honesty line, and the window/window+door switch.
 // Owns: all Component.Text and UIKit usage in the project.
 // Expects: placed on AirpathPanel; optional modeSwitch (a UIKit Switch) - created at start if not wired.
 // Must not: compute flow, hold the opening list, or invent copy (lines come from FlowModel VERDICT_* or HONESTY_TEXT).
@@ -15,8 +15,12 @@ export class AirpathPanelUI extends BaseScriptComponent {
   modeSwitch: Switch
 
   @input
+  @hint("State chip text size (WINDOW ONLY / WINDOW + DOOR)")
+  chipSize: number = 64
+
+  @input
   @hint("Verdict text size")
-  verdictSize: number = 30
+  verdictSize: number = 40
 
   @input
   @hint("Half-width in cm of the text box; lines wrap inside it so the verdict stays in the panel")
@@ -24,12 +28,13 @@ export class AirpathPanelUI extends BaseScriptComponent {
 
   @input
   @hint("Honesty line text size")
-  honestySize: number = 32
+  honestySize: number = 34
 
   private modeEvt = new Event<boolean>()
   /** Fires when the user flips the switch: true = window + door. */
   onModeToggled: PublicApi<boolean> = this.modeEvt.publicApi()
 
+  private chipTextComp: Text | null = null
   private verdictTextComp: Text | null = null
   private honestyTextComp: Text | null = null
   private currentVerdict = ""
@@ -37,8 +42,18 @@ export class AirpathPanelUI extends BaseScriptComponent {
   private started = false
 
   onAwake(): void {
-    this.verdictTextComp = this.makeText("AirpathVerdict", new vec3(0, 7, 0), this.verdictSize)
-    this.honestyTextComp = this.makeText("AirpathHonesty", new vec3(0, -3, 0), this.honestySize)
+    // Top to bottom: big state chip, verdict, honesty line, then the switch at y -10.
+    this.chipTextComp = this.makeText("AirpathStateChip", new vec3(0, 8, 0), this.chipSize, 3.5)
+    if (this.chipTextComp) {
+      this.chipTextComp.textFill.color = colour(Palette.chipInk)
+      const bg = this.chipTextComp.backgroundSettings
+      bg.enabled = true
+      bg.fill.color = colour(Palette.chipSurface)
+      bg.margins = Rect.create(1.2, 1.2, 0.5, 0.5)
+      bg.cornerRadius = 0.8
+    }
+    this.verdictTextComp = this.makeText("AirpathVerdict", new vec3(0, 2.5, 0), this.verdictSize, 2.5)
+    this.honestyTextComp = this.makeText("AirpathHonesty", new vec3(0, -3, 0), this.honestySize, 2)
     if (this.honestyTextComp) this.honestyTextComp.text = HONESTY_TEXT
     this.createEvent("OnStartEvent").bind(() => this.onStart())
   }
@@ -82,6 +97,17 @@ export class AirpathPanelUI extends BaseScriptComponent {
     if (this.verdictTextComp) this.verdictTextComp.text = this.currentVerdict
   }
 
+  /** Shows the big state chip ("WINDOW ONLY", "WINDOW + DOOR", ...); "" hides it. */
+  setChip(text: string): void {
+    if (!this.chipTextComp) return
+    this.chipTextComp.text = text || ""
+    this.chipTextComp.getSceneObject().enabled = !!text
+  }
+
+  get chipText(): string {
+    return this.chipTextComp ? this.chipTextComp.text : ""
+  }
+
   /** Silently mirrors the mode on the switch (no onModeToggled). */
   setMode(windowAndDoor: boolean): void {
     this.lastMode = windowAndDoor
@@ -106,7 +132,7 @@ export class AirpathPanelUI extends BaseScriptComponent {
     return this.honestyTextComp ? this.honestyTextComp.text : ""
   }
 
-  private makeText(name: string, pos: vec3, size: number): Text | null {
+  private makeText(name: string, pos: vec3, size: number, halfHeightCm: number): Text | null {
     try {
       const so = global.scene.createSceneObject(name)
       so.setParent(this.getSceneObject())
@@ -114,7 +140,7 @@ export class AirpathPanelUI extends BaseScriptComponent {
       const t = so.createComponent("Component.Text") as Text
       t.size = size
       const hw = this.textHalfWidthCm
-      t.worldSpaceRect = Rect.create(-hw, hw, -5, 5)
+      t.worldSpaceRect = Rect.create(-hw, hw, -halfHeightCm, halfHeightCm)
       t.horizontalOverflow = HorizontalOverflow.Wrap
       t.verticalOverflow = VerticalOverflow.Shrink
       t.horizontalAlignment = HorizontalAlignment.Center

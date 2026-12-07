@@ -2,7 +2,7 @@
 // Off by default (demoMode=false); nothing here draws its own visuals.
 // Takes: hero, flip, samewall, habits, label, close.
 // @inputs: demoMode, take, leadS, main, renderer, panel, voice, cue, room, turnRoot, camera.
-import { computeFlow, Opening } from "./FlowModel"
+import { computeFlow, Opening, stateLabel } from "./FlowModel"
 import { MODEL_ROOM, CELL_M, SPOT_Y_CM, openingLocal, spotById } from "./AirpathSceneContracts"
 import { AirpathMain } from "./AirpathMain"
 import { AirpathFlowRenderer } from "./AirpathFlowRenderer"
@@ -119,6 +119,7 @@ export class DemoTimeline extends BaseScriptComponent {
     const r = computeFlow(MODEL_ROOM, openings, CELL_M)
     this.renderer.render(r, false)
     this.panel.setVerdict(r.verdict)
+    this.panel.setChip(stateLabel(openings))
     if (this.voice) this.voice.speak(r.verdict)
     if (this.cue) {
       const m = this.room.getTransform().getWorldTransform()

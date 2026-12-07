@@ -96,3 +96,4 @@
 - 2026-12-07T11:09Z R3 step 1: desks dark.line #5C6B72, floor+back-row light.tint #E2F0F5, stale #B8B0A6 opaque (was alpha 0.75); Palette tokens desk/floor/chipSurface/chipInk added
 - 2026-12-07T11:10:38Z R3 step 1 fix: ClassDesk #5C6B72, ClassFloor/ClassBackRow #E2F0F5 written into the .mat files (editor save had not persisted them)
 - 2026-12-07T11:10:38Z R3 step 2: window+door fan 5 strands, body at 80 cm (just above 75 cm desks), ends snap to openings; ribbonHeightCm 80 in scene; 7 tests pass
+- 2026-12-07T11:14:33Z R3 step 3: state chip + shorter verdict + honesty line in code; frames show text far below target (chip ~17 px, verdict/honesty ~8 px at 1080p); look2 frames mislabelled (scene saves restart preview). Not finished.
