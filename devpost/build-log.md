@@ -62,3 +62,6 @@
 - 2026-12-07T09:03Z B11a step 1: stale floor quads now full cell pitch (staleInsetCm removed); 960px frame shows one seamless grey area.
 - 2026-12-07T09:05Z B11a step 3: label retaken (8 s). Verdict size 30 (scene value was 48), text box 26 cm wide with wrap and vertical shrink; full verdict and honesty line readable at 6 s. takes/label.mp4
 - 2026-12-07T09:07:13Z B11a step 4: demoMode=false, take=hero, verdictSize 30 saved; npm test run. Samewall retake NOT done (budget): sides still magenta-purple in 6 s and 18 s frames; hero and flip frames clean.
+- 2026-12-07T09:13Z B11b habits: off-view arrow fixed by moving CueArrow under Camera Object (local 0,0,-60, scale 3); habits.mp4 re-recorded (19 s, avfoundation index 2), arrow shows while the room is turned away, ribbons return at the end.
+- 2026-12-07T09:14Z B11b stills: not made; the editor layout has only the Preview panel, so the hierarchy and inspector panels cannot be captured.
+- 2026-12-07T09:15Z B11b step 3: demoMode false, take hero, saved; npm test 4/4.

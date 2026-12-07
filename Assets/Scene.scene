@@ -31,6 +31,7 @@
     HasSegmentScaleCompensation: false
   Children:
     - !<own> 80192b09-12f6-4fee-8465-799cb7ddfe4a
+    - !<own> 919242ae-ec4f-4485-8eae-764e3a7b59a0
   Components:
     - !<own> 00000000-0000-0065-0000-000000000065
     - !<own> aacaeda0-0f80-4877-b028-ac38e916d786
@@ -622,7 +623,7 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    - !<own> 919242ae-ec4f-4485-8eae-764e3a7b59a0
+    []
   Components:
     - !<own> c4d6313a-8c9c-4906-85dd-ddded70c519b
 - !<SceneObject/88e6e672-2640-4a94-a9d8-ea62d55b5389>
@@ -682,9 +683,9 @@
   Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
-    Position: {x: 14.000000, y: 0.000000, z: 0.000000}
+    Position: {x: 0.000000, y: 0.000000, z: -60.000000}
     Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
-    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    Scale: {x: 3.000000, y: 3.000000, z: 3.000000}
     HasSegmentScaleCompensation: false
   Children:
     []
