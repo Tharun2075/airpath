@@ -7,6 +7,7 @@ import Event, { PublicApi } from "InteractionKit.lspkg/Utils/Event"
 import { FlowResult, FlowPoint, Cell } from "./FlowModel"
 import { Palette } from "./Palette"
 import { NAMES, colour, modelToLocal } from "./AirpathSceneContracts"
+import { OPENINGS } from "./RoomLayout"
 
 const MAX_RIBBONS = 3
 
@@ -124,7 +125,7 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
         continue
       }
       const n = Math.max(2, Math.ceil(path.length * frac))
-      const mesh = this.stripMesh(path.slice(0, n))
+      const mesh = this.stripMesh(this.ribbonPoints(path).slice(0, n), path)
       if (mesh) {
         v.mesh = mesh
         v.getSceneObject().enabled = true
@@ -132,9 +133,36 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
     }
   }
 
-  private stripMesh(pts: FlowPoint[]): RenderMesh | null {
+  /** Local-cm ribbon points: ends snap to the nearest opening centre (10 cm inside the wall), the
+   *  middle sags to ribbonHeightCm on a sine, so it stays low inside the room (80-150 cm). */
+  private ribbonPoints(path: FlowPoint[]): vec3[] {
+    const pos: vec3[] = path.map((p) => modelToLocal(p, this.ribbonHeightCm))
+    const last = pos.length - 1
+    const snap = (q: vec3): vec3 => {
+      let best = OPENINGS[0]
+      let bd = Infinity
+      for (const o of OPENINGS) {
+        const d = (o.centre.x - q.x) * (o.centre.x - q.x) + (o.centre.z - q.z) * (o.centre.z - q.z)
+        if (d < bd) { bd = d; best = o }
+      }
+      const inset = best.centre.z > 0 ? -10 : best.centre.z < 0 ? 10 : 0
+      return new vec3(best.centre.x, Math.min(150, Math.max(80, best.centre.y)), best.centre.z + inset)
+    }
+    const a = snap(pos[0])
+    const b = snap(pos[last])
+    pos[0] = a
+    pos[last] = b
+    for (let i = 0; i <= last; i++) {
+      const s = last > 0 ? i / last : 0
+      const ends = a.y + (b.y - a.y) * s
+      const y = ends + (this.ribbonHeightCm - ends) * Math.sin(Math.PI * s)
+      pos[i] = new vec3(pos[i].x, Math.min(150, Math.max(80, y)), pos[i].z)
+    }
+    return pos
+  }
+
+  private stripMesh(pos: vec3[], pts: FlowPoint[]): RenderMesh | null {
     const mb = this.newBuilder()
-    const pos: vec3[] = pts.map((p) => modelToLocal(p, this.ribbonHeightCm))
     const verts: number[] = []
     const idx: number[] = []
     for (let i = 0; i < pos.length; i++) {
@@ -145,7 +173,8 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
       const tl = Math.sqrt(tx * tx + tz * tz) || 1
       tx /= tl
       tz /= tl
-      const half = (this.ribbonWidthCm * (0.5 + 0.5 * Math.max(0, Math.min(1, pts[i].speed)))) / 2
+      // Never thinner than 60% of the width, so slow corner air still reads at 960 px.
+      const half = (this.ribbonWidthCm * (0.6 + 0.4 * Math.max(0, Math.min(1, pts[i].speed)))) / 2
       const nx = -tz * half
       const nz = tx * half
       const u = pos.length > 1 ? i / (pos.length - 1) : 0
