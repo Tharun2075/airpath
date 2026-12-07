@@ -116,3 +116,4 @@
 - 2026-12-07T12:52Z R5: flip 4K take recorded (22 s, 3840x2160 + 2220x2540 lens crop, 0 black segments, chip WINDOW + DOOR) OK
 - 2026-12-07T12:53Z R5: samewall 4K take recorded (24 s, 0 black segments, chip SAME-WALL WINDOWS then WINDOW + DOOR) OK
 - 2026-12-07T12:53Z R5: habits 4K take recorded (17 s, 0 black segments, camera motion via DemoTimeline, 314 unique frames)
+- 2026-12-07T12:54Z R5: label 4K take recorded (10 s, 0 black segments, chip WINDOW + DOOR); habits mid frame checked (turned-away hold, room off view, pointer shown, by design)
