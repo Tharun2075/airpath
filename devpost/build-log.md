@@ -65,3 +65,6 @@
 - 2026-12-07T09:13Z B11b habits: off-view arrow fixed by moving CueArrow under Camera Object (local 0,0,-60, scale 3); habits.mp4 re-recorded (19 s, avfoundation index 2), arrow shows while the room is turned away, ribbons return at the end.
 - 2026-12-07T09:14Z B11b stills: not made; the editor layout has only the Preview panel, so the hierarchy and inspector panels cannot be captured.
 - 2026-12-07T09:15Z B11b step 3: demoMode false, take hero, saved; npm test 4/4.
+- 2026-12-07T09:20Z B11c step 1: per-take crops in entry/edit/edit.sh: hero/flip/habits/label crop 1600x900 at (179,141) inside the clean view; samewall room 1044x900 at (456,141) centred over a blurred copy of itself; close and flip-b/c stills keep the old crop.
+- 2026-12-07T09:20Z B11c step 2-3: rebuilt twice (round 2 tightened samewall by 4 px for a magenta sliver); sheet-final.png shows no editor chrome, no magenta, no black (last tile is past the 150 s end).
+- 2026-12-07T09:20Z B11c step 4: duplicate caption over the test card gone (frame at 121 s); house-captions --check PASS; 150.000 s 1920x1080; loudness -15.1 LUFS integrated (true-peak limited, within ~1 LU of -14).
