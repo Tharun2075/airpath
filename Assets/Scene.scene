@@ -1014,13 +1014,14 @@
   Enabled: true
   ScriptAsset: !<reference> 5d0df6cb-2cf1-42eb-8254-70d4778ce7e8
   ScriptInputsDefault:
+    demoMode: true
     take: true
     leadS: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      demoMode: true
+      demoMode: false
       take: hero
       leadS: !<float> 1.000000
       main: !<MappingBased.AssignableType_1> 07614e2d-b22c-442f-8447-c2150c59dee4
@@ -1678,7 +1679,7 @@
   PrefabRemaps:
     []
   Name: Backdrop
-  Enabled: true
+  Enabled: false
   Layers: 1
   LocalTransform: !<TransformEntity>
     Position: {x: 0.000000, y: -30.000000, z: -100.000000}
