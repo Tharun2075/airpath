@@ -82,7 +82,22 @@ describe('state chip label', () => {
     const win = { wall: 'S' as const, t: 0.2, kind: 'window' as const };
     expect(stateLabel([win])).toBe('WINDOW ONLY');
     expect(stateLabel([win, { wall: 'N' as const, t: 0.8, kind: 'door' as const }])).toBe('WINDOW + DOOR');
-    expect(stateLabel([win, { ...win, t: 0.7 }])).toBe('TWO WINDOWS');
+    expect(stateLabel([win, { ...win, t: 0.7 }])).toBe('TWO WINDOWS · SAME WALL');
+    expect(stateLabel([win, { ...win, wall: 'E' as const }])).toBe('TWO WINDOWS');
     expect(stateLabel([])).toBe('');
+  });
+});
+
+describe('window-only loop', () => {
+  it('stays in the front third and starts and ends at the window', () => {
+    const win = { wall: 'S' as const, t: 1.5 / 7, kind: 'window' as const };
+    const r = computeFlow(DEFAULT_ROOM, [win]);
+    expect(r.paths.length).toBeGreaterThan(0);
+    for (const path of r.paths) {
+      for (const p of path) expect(p.z).toBeLessThanOrEqual(DEFAULT_ROOM.depth / 3 + 1e-9);
+      expect(Math.abs(path[0].x - 1.5)).toBeLessThan(0.05);
+      expect(Math.abs(path[path.length - 1].x - 1.5)).toBeLessThan(0.05);
+      for (const p of path) expect(Math.abs(p.x - 5.3)).toBeGreaterThan(2);
+    }
   });
 });

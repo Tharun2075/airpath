@@ -25,7 +25,8 @@ export function stateLabel(openings: Opening[]): string {
   const doors = openings.filter((o) => o.kind === 'door').length;
   const wins = openings.length - doors;
   if (doors > 0) return wins > 0 ? 'WINDOW + DOOR' : 'DOOR ONLY';
-  return wins > 1 ? 'TWO WINDOWS' : 'WINDOW ONLY';
+  if (wins > 1) return openings.every((o) => o.wall === openings[0].wall) ? 'TWO WINDOWS · SAME WALL' : 'TWO WINDOWS';
+  return 'WINDOW ONLY';
 }
 
 const MARGIN = 0.2;       // points stay at least this far from the walls
@@ -33,6 +34,8 @@ const REACH = 0.9;        // a cell is fresh when a path point is this close
 const CROSS_RADIUS = 1.0; // path point this close to the centre = air crosses
 const SAMPLE_STEP = 0.1;  // dense sampling of the paths
 const WALL_BAND = 1.5;    // same-wall loops stay within this distance of the wall
+const LOOP_DEPTH = [1.0, 1.5, 1.95]; // one-window loop: how deep each strand turns (m)
+const LOOP_HALF = [0.3, 0.45, 0.6];  // one-window loop: half width of each strand (m)
 const MAX_OPENINGS = 3;
 const STEPS = 48;
 export const FAN_STRANDS = 5;     // window + door: strands in the fan
@@ -149,31 +152,22 @@ function adjacentRibbons(room: Room, a: Wall, b: Wall, p: P, q: P): P[][] {
 function sameWallRibbons(room: Room, w: Wall, p: P, q: P, single: boolean): P[][] {
   const len = wallLength(room, w);
   const pa = alongOf(w, p), qa = alongOf(w, q);
-  const frame = (a: number, d: number): P =>
-    toXZ(room, w, clamp(a, MARGIN, len - MARGIN), clamp(d, MARGIN, WALL_BAND));
-  return [0.6, 1.0, 1.4].map((d, idx) => {
+  // R3c: one open window = a short loop that leaves the window, turns inside the front third of
+  // the room and comes back into the same window (out on one side, back on the other).
+  // Two openings on one wall = two short loops, one at each, inside the wall band.
+  const loop = (at: number, turn: number, half: number): P[] => {
     const pts: P[] = [];
-    if (single) {
-      const dir = pa < len / 2 ? 1 : -1;
-      const reach = Math.min(1.2 + idx * 0.6, len / 2);
-      for (let k = 0; k <= STEPS; k++) {
-        const s = k / STEPS;
-        if (s < 0.5) {
-          const u = s * 2; // out: inlet half of the gap
-          pts.push(frame(pa + dir * reach * u, d * Math.sin(Math.PI * u)));
-        } else {
-          const u = (s - 0.5) * 2; // back: outlet half, closer to the wall
-          pts.push(frame(pa + dir * reach * (1 - u), 0.45 * d * Math.sin(Math.PI * u)));
-        }
-      }
-    } else {
-      for (let k = 0; k <= STEPS; k++) {
-        const s = k / STEPS;
-        pts.push(frame(pa + (qa - pa) * s, d * Math.sin(Math.PI * s)));
-      }
+    for (let k = 0; k <= STEPS; k++) {
+      const s = k / STEPS;
+      const a = clamp(at + half * Math.sin(2 * Math.PI * s), MARGIN, len - MARGIN);
+      pts.push(toXZ(room, w, a, clamp(turn * Math.sin(Math.PI * s), MARGIN, turn)));
     }
     return pts;
-  });
+  };
+  if (single) return LOOP_DEPTH.map((d, idx) => loop(pa, Math.min(d, room.depth / 3), LOOP_HALF[idx]));
+  const out: P[][] = [];
+  for (const at of [pa, qa]) for (const idx of [0, 1]) out.push(loop(at, Math.min(LOOP_DEPTH[idx], WALL_BAND), LOOP_HALF[idx]));
+  return out;
 }
 
 function densify(room: Room, raw: P[]): P[] {
