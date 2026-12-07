@@ -503,14 +503,13 @@
   ScriptAsset: !<reference> 5d0df6cb-2cf1-42eb-8254-70d4778ce7e8
   ScriptInputsDefault:
     demoMode: true
-    take: true
     leadS: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
       demoMode: false
-      take: hero
+      take: flip
       leadS: !<float> 1.000000
       main: !<MappingBased.AssignableType_1> 07614e2d-b22c-442f-8447-c2150c59dee4
       renderer: !<MappingBased.AssignableType_2> b74ac62b-2820-47a8-955e-26736f729436
@@ -830,7 +829,6 @@
   ScriptAsset: !<reference> accd6924-5d06-493c-95a7-d7f6e11276b5
   ScriptInputsDefault:
     ribbonHeightCm: true
-    ribbonWidthCm: true
     reflowSeconds: true
     staleInsetCm: true
   ScriptTypesDefault:
@@ -840,7 +838,7 @@
       ribbonMaterial: !<reference.Material> add467d0-666b-4cb8-9d38-b43ed811657c
       staleMaterial: !<reference.Material> e5de40d4-6895-4dce-9ddf-62bce1be89e4
       ribbonHeightCm: !<float> 100.000000
-      ribbonWidthCm: !<float> 6.000000
+      ribbonWidthCm: !<float> 15.000000
       reflowSeconds: 0.600000
       staleInsetCm: !<float> 3.000000
   ScriptTypes:
