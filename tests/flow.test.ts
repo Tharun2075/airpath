@@ -11,12 +11,15 @@ describe('flow model', () => {
     expect(r.verdict).toBe(VERDICT_CROSS);
   });
 
-  it('same-wall openings loop within 1.5 m of that wall', () => {
+  it('same-wall openings loop in the front third, as far as one window does', () => {
     const r = computeFlow(DEFAULT_ROOM, [
       { wall: 'S', t: 0.2, kind: 'window' },
       { wall: 'S', t: 0.8, kind: 'door' },
     ]);
-    for (const path of r.paths) for (const p of path) expect(p.z).toBeLessThanOrEqual(1.5);
+    const one = computeFlow(DEFAULT_ROOM, [{ wall: 'S', t: 0.2, kind: 'window' }]);
+    const reach = (ps: { z: number }[][]) => Math.max(...ps.flat().map((p) => p.z));
+    for (const path of r.paths) for (const p of path) expect(p.z).toBeLessThanOrEqual(DEFAULT_ROOM.depth / 3 + 1e-9);
+    expect(reach(r.paths)).toBeCloseTo(reach(one.paths), 2);
     expect(r.crosses).toBe(false);
   });
 

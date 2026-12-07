@@ -33,7 +33,6 @@ const MARGIN = 0.2;       // points stay at least this far from the walls
 const REACH = 0.9;        // a cell is fresh when a path point is this close
 const CROSS_RADIUS = 1.0; // path point this close to the centre = air crosses
 const SAMPLE_STEP = 0.1;  // dense sampling of the paths
-const WALL_BAND = 1.5;    // same-wall loops stay within this distance of the wall
 const LOOP_DEPTH = [1.0, 1.5, 1.95]; // one-window loop: how deep each strand turns (m)
 const LOOP_HALF = [0.3, 0.45, 0.6];  // one-window loop: half width of each strand (m)
 const MAX_OPENINGS = 3;
@@ -154,7 +153,8 @@ function sameWallRibbons(room: Room, w: Wall, p: P, q: P, single: boolean): P[][
   const pa = alongOf(w, p), qa = alongOf(w, q);
   // R3c: one open window = a short loop that leaves the window, turns inside the front third of
   // the room and comes back into the same window (out on one side, back on the other).
-  // Two openings on one wall = two short loops, one at each, inside the wall band.
+  // Two openings on one wall = the same loop at each window (owner look 2: equal length, so
+  // adding a window never makes the air look shorter).
   const loop = (at: number, turn: number, half: number): P[] => {
     const pts: P[] = [];
     for (let k = 0; k <= STEPS; k++) {
@@ -164,10 +164,9 @@ function sameWallRibbons(room: Room, w: Wall, p: P, q: P, single: boolean): P[][
     }
     return pts;
   };
-  if (single) return LOOP_DEPTH.map((d, idx) => loop(pa, Math.min(d, room.depth / 3), LOOP_HALF[idx]));
-  const out: P[][] = [];
-  for (const at of [pa, qa]) for (const idx of [0, 1]) out.push(loop(at, Math.min(LOOP_DEPTH[idx], WALL_BAND), LOOP_HALF[idx]));
-  return out;
+  const loopsAt = (at: number): P[][] =>
+    LOOP_DEPTH.map((d, idx) => loop(at, Math.min(d, room.depth / 3), LOOP_HALF[idx]));
+  return single ? loopsAt(pa) : [...loopsAt(pa), ...loopsAt(qa)];
 }
 
 function densify(room: Room, raw: P[]): P[] {
