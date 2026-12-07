@@ -5,3 +5,4 @@
 - 2026-12-07 04:45 UTC: plan-lens design brief written (devpost/design-brief.md), answers from IDEA-v2 Candidate 1.
 - 2026-12-07 ~04:55 UTC: FlowModel.ts (3 rules), Palette.ts from BRAND.lock, vitest 4/4 pass
 - 2026-12-07 ~05:10 UTC: CLAD plan step -> devpost/clad/plan.md (9 scripts, 6 LEAF scenarios, 3 SFX). One-shot specs-experience-builder overflowed its context, so the build runs as separate CLAD steps.
+- 2026-12-07 ~05:20 UTC: README.md for judges (story, how to open, 3 rules, honest limits, tests) and MIT LICENSE.
