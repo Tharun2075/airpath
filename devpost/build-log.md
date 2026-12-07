@@ -57,3 +57,4 @@
 - 2026-12-07T08:23Z B8 finish: shots a-d copied to devpost/shots/; demoMode false, take hero, leadS 1 set and saved (Scene.scene checked); npm test 4/4.
 - 2026-12-07T08:46Z B9 hero retaken (12 s, fitted room): empty floor, then the stale grid fills; stale alpha raised 0.5 -> 0.75 (#B8B0A6 kept) so the far corner reads grey.
 - 2026-12-07T08:48Z B9 flip retaken (20 s): window + grey grid, door pinch at ~3 s, green ribbons cross N window to E door and the grey clears on that side; bands end at the walls.
+- 2026-12-07T08:49Z B9 samewall retake (22 s): top-down pose (-25,760,-150) sees N and S walls; two N windows make a short loop, at ~10 s one moves to S and the bands cross the room, ending at the walls.
