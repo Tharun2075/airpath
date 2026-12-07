@@ -56,3 +56,4 @@
 - 2026-12-07T08:23Z B8 take review: hero and flip read well (best hero-b, flip-c). samewall: the two N ribbons read, but the move to S at 10 s is not visible from this pose. label: ribbons read, label text very small. close: push-in is subtle. habits: the 75 deg turn and off-view cue are not visible from this pose (frame b at 8 s looks like the start). No retakes, to stay in budget.
 - 2026-12-07T08:23Z B8 finish: shots a-d copied to devpost/shots/; demoMode false, take hero, leadS 1 set and saved (Scene.scene checked); npm test 4/4.
 - 2026-12-07T08:46Z B9 hero retaken (12 s, fitted room): empty floor, then the stale grid fills; stale alpha raised 0.5 -> 0.75 (#B8B0A6 kept) so the far corner reads grey.
+- 2026-12-07T08:48Z B9 flip retaken (20 s): window + grey grid, door pinch at ~3 s, green ribbons cross N window to E door and the grey clears on that side; bands end at the walls.
