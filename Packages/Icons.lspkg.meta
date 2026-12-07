@@ -1,8 +1,9 @@
 - !<AssetImportMetadata/408ff844-e80f-419a-8f63-0f47d5aa9bdb>
   ImportedAssetIds:
-    {}
+    996c6f4e-b2ad-4117-9e3e-3db82e6e97f5: !<reference> 54fd3437-e805-45cc-b136-0171866c9180
+    923415f5-4245-4675-ade1-6d69d6d23e71: !<reference> ce9f57c8-bcfa-4dec-a68a-ccbcfdf63f18
   ImporterName: NativePackageImporter
-  PrimaryAsset: !<reference> 00000000-0000-0000-0000-000000000000
+  PrimaryAsset: !<reference> 8d5a1f87-c2db-4e8c-931f-3bbdffc2f1dd
   PackageType: PackedNativePackageRoot
   LegacyPackagePolicy: ~
   ExtraData:

@@ -3,6 +3,8 @@
   objects:
     - !<own> 00000000-0000-0065-0000-000000000064
     - !<own> 0005641c-028d-459a-0000-000000014b4d
+    - !<own> 6afd8129-5bdd-4b63-b93c-38226d087201
+    - !<own> a7ca41c1-795e-4f65-8856-4966b82a819e
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       []
@@ -10,6 +12,8 @@
   RenderPreviewOutput: !<reference> 923415f5-4245-4675-ade1-6d69d6d23e71
   RenderOverlayOutput: !<reference> 00000000-0000-0000-0000-000000000000
   PhysicsRootWorldSettings: !<reference> 00000000-0000-0000-0000-000000000000
+  HiddenInCaptureLayers: 0
+  HiddenInDisplayLayers: 0
   PrefabPreviewEnvironmentInitialized: false
   PrefabPreviewEnvironment: !<reference> 00000000-0000-0000-0000-000000000000
 - !<SceneObject/00000000-0000-0065-0000-000000000064>
@@ -24,7 +28,7 @@
     Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
     HasSegmentScaleCompensation: false
   Children:
-    []
+    - !<own> 80192b09-12f6-4fee-8465-799cb7ddfe4a
   Components:
     - !<own> 00000000-0000-0065-0000-000000000065
 - !<Camera/00000000-0000-0065-0000-000000000065>
@@ -170,3 +174,370 @@
   FalloffType: None
   FalloffRange: .inf
   ShadowType: None
+- !<ScriptComponent/07614e2d-b22c-442f-8447-c2150c59dee4>
+  PrefabRemaps:
+    []
+  Name: AirpathMain
+  Enabled: true
+  ScriptAsset: !<reference> a0d9fa3b-14b3-47cd-9054-ab1d99c0c1fe
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/0b2628c6-9f8e-4d87-90a9-14de15347388>
+  PrefabRemaps:
+    []
+  Name: AirpathSpots
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> f8ad3e30-0fd5-432f-9517-36d97a291b23
+    - !<own> f2626b04-d58e-404d-b907-4b886eb879b3
+    - !<own> 1234e9ac-b7e4-4a8b-b2f1-2f4e1f34af30
+    - !<own> c259bcaf-5ca7-4f8b-b40d-49e28fc24e4b
+  Components:
+    - !<own> 0c3430d6-3ae6-4b33-9614-73e8d5f629cf
+- !<ScriptComponent/0c3430d6-3ae6-4b33-9614-73e8d5f629cf>
+  PrefabRemaps:
+    []
+  Name: AirpathWallSpots
+  Enabled: true
+  ScriptAsset: !<reference> e050a793-3052-453e-b6d5-4596e51f39ac
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/1234e9ac-b7e4-4a8b-b2f1-2f4e1f34af30>
+  PrefabRemaps:
+    []
+  Name: Spot_E_Door
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 348.000000, y: 120.000000, z: 150.000000}
+    Rotation: {x: 0.000000, y: -90.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/1f04f5c6-70d3-44a4-8a37-597a4c2640d4>
+  PrefabRemaps:
+    []
+  Name: AirpathFlow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b74ac62b-2820-47a8-955e-26736f729436
+- !<RenderMeshVisual/2e69aa44-72da-47f5-b293-57658805a671>
+  PrefabRemaps:
+    []
+  Name: Render Mesh Visual
+  Enabled: true
+  RenderOrder: 0
+  StretchMode: Stretch
+  VerticalAlignment: Center
+  HorizontalAlignment: Center
+  MeshShadowMode: None
+  ShadowColor: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+  ShadowDensity: 1.000000
+  Materials:
+    - !<reference> a7b20271-7a29-4d34-b8c7-659113e97e23
+  Mesh: !<reference> 292d85d3-f4d4-48c6-8657-dd09347b3a43
+  Skin: !<reference> 00000000-0000-0000-0000-000000000000
+  BlendShapesEnabled: true
+  BlendNormals: false
+  BlendShapes:
+    {}
+- !<SceneObject/4701bb21-7fde-47c8-93c6-60515ce8b396>
+  PrefabRemaps:
+    []
+  Name: AirpathVoiceHost
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a5f575ba-23ef-43b3-9f68-2faac76c4b63
+    - !<own> c890870e-6645-47c1-a57a-a665d3a43dfc
+- !<SceneObject/66ff60b5-ba29-43a5-bdaf-bc5a78edd120>
+  PrefabRemaps:
+    []
+  Name: AirpathAudioHost
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> f1deea9b-0c47-43ac-9e3d-1e3708de77f2
+- !<SceneObject/6afd8129-5bdd-4b63-b93c-38226d087201>
+  PrefabRemaps:
+    []
+  Name: AirpathRoot
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> a0303034-ac7b-4bf7-a506-dc0ed7cbe7bc
+  Components:
+    []
+- !<SceneObject/80192b09-12f6-4fee-8465-799cb7ddfe4a>
+  PrefabRemaps:
+    []
+  Name: AirpathCue
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -80.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 919242ae-ec4f-4485-8eae-764e3a7b59a0
+  Components:
+    - !<own> c4d6313a-8c9c-4906-85dd-ddded70c519b
+- !<SceneObject/919242ae-ec4f-4485-8eae-764e3a7b59a0>
+  PrefabRemaps:
+    []
+  Name: CueArrow
+  Enabled: false
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 14.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 2e69aa44-72da-47f5-b293-57658805a671
+- !<SceneObject/a0303034-ac7b-4bf7-a506-dc0ed7cbe7bc>
+  PrefabRemaps:
+    []
+  Name: AirpathRoom
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -150.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> a87baae0-5e56-4235-b79f-2eecdcd5d54a
+    - !<own> 0b2628c6-9f8e-4d87-90a9-14de15347388
+    - !<own> 1f04f5c6-70d3-44a4-8a37-597a4c2640d4
+    - !<own> 66ff60b5-ba29-43a5-bdaf-bc5a78edd120
+    - !<own> 4701bb21-7fde-47c8-93c6-60515ce8b396
+  Components:
+    - !<own> 07614e2d-b22c-442f-8447-c2150c59dee4
+- !<ScriptComponent/a5f575ba-23ef-43b3-9f68-2faac76c4b63>
+  PrefabRemaps:
+    []
+  Name: AirpathVoice
+  Enabled: true
+  ScriptAsset: !<reference> 8e4c0af4-feb7-487a-b559-b03d1775434a
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/a7ca41c1-795e-4f65-8856-4966b82a819e>
+  PrefabRemaps:
+    []
+  Name: AirpathPanel
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -15.000000, z: -60.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c739eb08-afcd-445e-94dc-939eb221c1e4
+- !<SceneObject/a87baae0-5e56-4235-b79f-2eecdcd5d54a>
+  PrefabRemaps:
+    []
+  Name: RoomOutline
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 1.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<ScriptComponent/b74ac62b-2820-47a8-955e-26736f729436>
+  PrefabRemaps:
+    []
+  Name: AirpathFlowRenderer
+  Enabled: true
+  ScriptAsset: !<reference> accd6924-5d06-493c-95a7-d7f6e11276b5
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/c259bcaf-5ca7-4f8b-b40d-49e28fc24e4b>
+  PrefabRemaps:
+    []
+  Name: Spot_S_Door
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 100.000000, y: 120.000000, z: 298.000000}
+    Rotation: {x: 0.000000, y: 180.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<ScriptComponent/c4d6313a-8c9c-4906-85dd-ddded70c519b>
+  PrefabRemaps:
+    []
+  Name: AirpathOffViewCue
+  Enabled: true
+  ScriptAsset: !<reference> 0eb536b0-e9aa-4c0f-a8f7-d37817d9a526
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<ScriptComponent/c739eb08-afcd-445e-94dc-939eb221c1e4>
+  PrefabRemaps:
+    []
+  Name: AirpathPanelUI
+  Enabled: true
+  ScriptAsset: !<reference> e5748237-813d-4c18-9ba6-cdaf7521fc0c
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<AudioComponent/c890870e-6645-47c1-a57a-a665d3a43dfc>
+  PrefabRemaps:
+    []
+  Name: Audio
+  Enabled: true
+  AudioTrack: !<reference> 00000000-0000-0000-0000-000000000000
+  EnableAutoplayLoop: false
+  Volume: 1.000000
+  EnableMixToSnap: false
+  RecordVolume: 1.000000
+  EnableSpatialAudio: false
+  EnableDistanceEffect: false
+  CurveType: Logarithm
+  MinDistance: 0.000000
+  MaxDistance: 100.000000
+  EnableDirectivityEffect: false
+  EnablePositionEffect: false
+- !<ScriptComponent/f1deea9b-0c47-43ac-9e3d-1e3708de77f2>
+  PrefabRemaps:
+    []
+  Name: AirpathAudio
+  Enabled: true
+  ScriptAsset: !<reference> 55f5af74-5fcf-42f9-84cc-2e49cded6ea8
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/f2626b04-d58e-404d-b907-4b886eb879b3>
+  PrefabRemaps:
+    []
+  Name: Spot_W_Window
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -348.000000, y: 120.000000, z: -50.000000}
+    Rotation: {x: 0.000000, y: 90.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
+- !<SceneObject/f8ad3e30-0fd5-432f-9517-36d97a291b23>
+  PrefabRemaps:
+    []
+  Name: Spot_N_Window
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -200.000000, y: 120.000000, z: -298.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
