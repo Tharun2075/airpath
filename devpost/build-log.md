@@ -36,3 +36,9 @@
 - 2026-12-07T07:28Z B4 step 3: no magenta; all five scene materials use the unlit graph shader. No fix needed.
 - 2026-12-07T07:28Z B4 step 4: BLOCKED. The ffmpeg recording of display 2 works (room, caption, toggle visible), but no ribbons draw after the demo pinch: the log shows "demo hero t=0.01 pinch N_WIN" with no "[Airpath] flow verdict" after it (computeFlow itself takes 0 ms). Suspects: toggleSpot returns "full" or state.onChange does not reach refresh(). No takes captured.
 - 2026-12-07T07:28Z B4 step 7: demoMode=false saved, npm test 4/4.
+- 2026-12-07T07:43Z B5: Lens Studio process gone (MCP ECONNRESET, port 50040 closed, no pid) after the panel-screenshot call; restart 1 of 2: reopen Airpath.esproj in background.
+- 2026-12-07T07:44Z B5: Lens Studio reopened on the main screen with a 'Report an Issue' crash dialog; both windows moved to Airpath Rec via System Events (no activate).
+- 2026-12-07T07:48Z B5 step 1: renderer fix (ribbon/stale objects now take the camera layer; strip winding corrected; two-sided, baseColor set). Recorded frames still show NO ribbons; not proven.
+- 2026-12-07T07:48Z B5 step 2: frame shape 16:9 1920x1080, landscape preview letterboxed (crop 1584x680 from Airpath Rec, pad, scale).
+- 2026-12-07T07:48Z B5 step 3-4: hero.mp4 (11.97 s) and flip.mp4 (19.97 s) recorded from Airpath Rec only; room renders, no owner desktop, but no ribbons and no grey corner. Retake needed after the draw fix is proven. Other takes not recorded.
+- 2026-12-07T07:48Z B5 step 6: debug edits reverted, demoMode false saved, renderer fix committed. STATUS BLOCKED.

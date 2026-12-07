@@ -67,6 +67,7 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
     for (let i = 0; i < MAX_RIBBONS; i++) {
       const so = global.scene.createSceneObject(NAMES.ribbonPrefix + i)
       so.setParent(root)
+      so.layer = root.layer
       const v = so.createComponent("Component.RenderMeshVisual") as RenderMeshVisual
       if (this.ribbonMat) v.mainMaterial = this.ribbonMat
       so.enabled = false
@@ -74,6 +75,7 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
     }
     const st = global.scene.createSceneObject(NAMES.staleFloor)
     st.setParent(root)
+    st.layer = root.layer
     this.staleVisual = st.createComponent("Component.RenderMeshVisual") as RenderMeshVisual
     if (this.staleMat) this.staleVisual.mainMaterial = this.staleMat
     st.enabled = false
@@ -155,7 +157,7 @@ export class AirpathFlowRenderer extends BaseScriptComponent {
       verts.push(p.x - nx, p.y, p.z - nz, 0, 1, 0, u, 1)
       if (i > 0) {
         const k = (i - 1) * 2
-        idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2)
+        idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3)
       }
     }
     if (idx.length === 0) return null
