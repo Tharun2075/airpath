@@ -68,3 +68,6 @@
 - 2026-12-07T09:20Z B11c step 1: per-take crops in entry/edit/edit.sh: hero/flip/habits/label crop 1600x900 at (179,141) inside the clean view; samewall room 1044x900 at (456,141) centred over a blurred copy of itself; close and flip-b/c stills keep the old crop.
 - 2026-12-07T09:20Z B11c step 2-3: rebuilt twice (round 2 tightened samewall by 4 px for a magenta sliver); sheet-final.png shows no editor chrome, no magenta, no black (last tile is past the 150 s end).
 - 2026-12-07T09:20Z B11c step 4: duplicate caption over the test card gone (frame at 121 s); house-captions --check PASS; 150.000 s 1920x1080; loudness -15.1 LUFS integrated (true-peak limited, within ~1 LU of -14).
+- 2026-12-07T09:24:01Z B11d step 1: Preview 1 pose kept at the default eye view (0,-12,-28), rot (351.12,0,0): framed inside the Sunlit Room, loose hue test (R>90,B>90,G<70) 0 px of 518400 at 960 px, clean by eye.
+- 2026-12-07T09:24:01Z B11d step 2: samewall take (demoMode true) recorded 22.0 s from Airpath Rec (index 2) to entry/takes/samewall.mp4; frames 6 s (loop by the window) and 18 s (air crosses the room) both 0 magenta px, clean by eye.
+- 2026-12-07T09:24:01Z B11d step 3: demoMode false, take hero, saved (Scene.scene checked); npm test 4/4.
