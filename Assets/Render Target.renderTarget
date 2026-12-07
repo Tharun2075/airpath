@@ -3,9 +3,9 @@
   UseScreenResolution: false
   AllocateMips: false
   Resolution:
-    x: 2700
-    y: 4800
-  ResolutionScale: 2.000000
+    x: 3024
+    y: 3456
+  ResolutionScale: 1.000000
   AntialiasingMode: MSAA
   AntialiasingQuality: X4
   MSAAStrategy: Default
