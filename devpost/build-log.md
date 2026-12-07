@@ -31,3 +31,8 @@
 - 2026-12-07T06:00Z B3 step 5: demoMode=false, take=hero, voice back on, project saved (Scene.scene shows demoMode: false); npm test 4/4.
 - 2026-12-07T06:23Z B4 step 0: Screen Recording GRANTED (screencapture shows real windows, not only wallpaper).
 - 2026-12-07T06:23Z B4 step 1: AirpathVoice.ts now skips TextToSpeech synthesize when deviceInfoSystem.isEditor() is true (the source of the "Login to MyLenses" pop-up); on Specs the voice still speaks. npm test 4/4.
+- 2026-12-07T07:18Z B4 display: BetterDisplay virtual screen 'Airpath Rec' 1920x1080 (ffmpeg avfoundation index 2, Cocoa frame -1920,-180); Lens Studio window moved there via System Events (pos -1920,25 size 1920x1055, unminimized, no activate); frame check shows Lens Studio, not the owner's desktop.
+- 2026-12-07T07:28Z B4 step 2: Preview 1 (SPECS 27, Interactive, Sunlit Room) fills Lens Studio on the "Airpath Rec" display; no aspect option, the lens renders as a portrait strip (no 16:9). demoMode=true take=hero ran.
+- 2026-12-07T07:28Z B4 step 3: no magenta; all five scene materials use the unlit graph shader. No fix needed.
+- 2026-12-07T07:28Z B4 step 4: BLOCKED. The ffmpeg recording of display 2 works (room, caption, toggle visible), but no ribbons draw after the demo pinch: the log shows "demo hero t=0.01 pinch N_WIN" with no "[Airpath] flow verdict" after it (computeFlow itself takes 0 ms). Suspects: toggleSpot returns "full" or state.onChange does not reach refresh(). No takes captured.
+- 2026-12-07T07:28Z B4 step 7: demoMode=false saved, npm test 4/4.
