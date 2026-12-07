@@ -1,0 +1,57 @@
+{
+  "step": "plan",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "FlowModel works in corner-origin metres (x 0..7, z 0..6, N wall at z=depth), not room-centred; AirpathSceneContracts.modelToLocal maps lx=(x-3.5)*100, lz=(3-z)*100.",
+    "Palette.ts does not export hex(); colours are consumed as Palette.* {r,g,b,a} via AirpathSceneContracts.colour().",
+    "Room root at world y=floorY (@input, default -150) so 'y ~100 cm' means 1 m above the floor; bootstrap must confirm floorY in preview.",
+    "Brief's SIK wall hit-test is not built; the 4 fixed wall spots are the only opening input (the brief's own stand-in).",
+    "No plan_assets payload was supplied; tier/theme/assets were decided in this step."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {"style": "realistic, clean, minimal light outlines", "palette": "pale sky blue, pale mint, warm grey, off-white, soft amber accent", "mood": "calm, honest, classroom-practical"},
+  "assets": [
+    {"type": "sfx", "name": "MarkerPlace", "description": "soft wooden tap, 0.2 s, gentle, low volume"},
+    {"type": "sfx", "name": "FlowWhoosh", "description": "soft airy breath whoosh, 0.8 s, fades in and out, no harsh highs"},
+    {"type": "sfx", "name": "OffViewChime", "description": "soft two-note glass chime, 0.5 s, calm, not alarming"},
+    {"type": "ui", "name": "AirpathPanelUI", "description": "One small panel ~60 cm ahead, slightly low: mode switch, verdict text, always-on honesty label", "elements": [
+      {"element": "hud-panel", "name": "airPanel", "description": "frame ~30x20 cm holding all rows", "labels": ["Airpath"], "container": "frame"},
+      {"element": "switch", "name": "modeSwitch", "description": "toggle off = window only, on = window + door", "labels": ["Window only", "Window + door"], "container": "frame"},
+      {"element": "text", "name": "verdictText", "description": "2-line verdict, light colour", "labels": ["Air loops back by the window; the back corner stays stale."], "container": "frame"},
+      {"element": "text", "name": "honestyText", "description": "static, always visible", "labels": ["A rough guide model, not a measurement."], "container": "frame"}
+    ]}
+  ],
+  "spatial_layout": [
+    {"name": "AirpathRoom", "position_cm": {"x": 0, "y": -150, "z": 0}, "size_cm": {"x": 700, "y": 1, "z": 600}, "frame": "world"},
+    {"name": "Spot_N_Window", "position_cm": {"x": -200, "y": 120, "z": -298}, "size_cm": {"x": 60, "y": 60, "z": 10}, "frame": "AirpathRoom-local"},
+    {"name": "Spot_W_Window", "position_cm": {"x": -348, "y": 120, "z": -50}, "size_cm": {"x": 10, "y": 60, "z": 60}, "frame": "AirpathRoom-local"},
+    {"name": "Spot_E_Door", "position_cm": {"x": 348, "y": 120, "z": 150}, "size_cm": {"x": 10, "y": 60, "z": 60}, "frame": "AirpathRoom-local", "relation": "far Spot_N_Window"},
+    {"name": "Spot_S_Door", "position_cm": {"x": 100, "y": 120, "z": 298}, "size_cm": {"x": 60, "y": 60, "z": 10}, "frame": "AirpathRoom-local"},
+    {"name": "AirpathFlow", "position_cm": {"x": 0, "y": 100, "z": 0}, "size_cm": {"x": 660, "y": 6, "z": 560}, "frame": "AirpathRoom-local (ribbons at y 100, StaleFloor at y 1)"},
+    {"name": "AirpathPanel", "position_cm": {"x": 0, "y": -15, "z": -60}, "size_cm": {"x": 30, "y": 20, "z": 1}, "frame": "world (scene root)"},
+    {"name": "CueArrow", "position_cm": {"x": 14, "y": 0, "z": -80}, "size_cm": {"x": 4, "y": 4, "z": 0.5}, "frame": "Camera-local"}
+  ],
+  "script_plan": {
+    "files": [
+      "Assets/Scripts/AirpathSceneContracts.ts",
+      "Assets/Scripts/AirpathState.ts",
+      "Assets/Scripts/AirpathMain.ts",
+      "Assets/Scripts/AirpathWallSpots.ts",
+      "Assets/Scripts/AirpathFlowRenderer.ts",
+      "Assets/Scripts/AirpathPanelUI.ts",
+      "Assets/Scripts/AirpathVoice.ts",
+      "Assets/Scripts/AirpathOffViewCue.ts",
+      "Assets/Scripts/AirpathAudio.ts"
+    ],
+    "reused_unchanged": ["Assets/Scripts/FlowModel.ts", "Assets/Scripts/Palette.ts"],
+    "plan_doc": "devpost/clad/plan.md"
+  },
+  "ui_api": [
+    {"path": "Assets/Scripts/AirpathPanelUI.ts", "class_name": "AirpathPanelUI",
+     "public_methods": ["setVerdict(text: string): void", "setMode(windowAndDoor: boolean): void", "setHint(text: string): void"],
+     "events": ["onModeToggled: PublicApi<boolean>"]}
+  ],
+  "music_included": false
+}

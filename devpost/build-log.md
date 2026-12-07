@@ -4,3 +4,4 @@
 - 2026-12-07 04:40 UTC: installed Interaction Kit 4.0.1, UI Kit 4.0.1, LEAF 4.0.1; preview set to Spectacles (SPECS 27).
 - 2026-12-07 04:45 UTC: plan-lens design brief written (devpost/design-brief.md), answers from IDEA-v2 Candidate 1.
 - 2026-12-07 ~04:55 UTC: FlowModel.ts (3 rules), Palette.ts from BRAND.lock, vitest 4/4 pass
+- 2026-12-07 ~05:10 UTC: CLAD plan step -> devpost/clad/plan.md (9 scripts, 6 LEAF scenarios, 3 SFX). One-shot specs-experience-builder overflowed its context, so the build runs as separate CLAD steps.
