@@ -502,15 +502,13 @@
   Enabled: true
   ScriptAsset: !<reference> 5d0df6cb-2cf1-42eb-8254-70d4778ce7e8
   ScriptInputsDefault:
-    demoMode: true
-    take: true
     leadS: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
     "":
-      demoMode: false
-      take: hero
+      demoMode: true
+      take: samewall
       leadS: !<float> 1.000000
       main: !<MappingBased.AssignableType_1> 07614e2d-b22c-442f-8447-c2150c59dee4
       renderer: !<MappingBased.AssignableType_2> b74ac62b-2820-47a8-955e-26736f729436
@@ -520,6 +518,8 @@
       room: !<reference.SceneObject> a0303034-ac7b-4bf7-a506-dc0ed7cbe7bc
       turnRoot: !<reference.SceneObject> 6afd8129-5bdd-4b63-b93c-38226d087201
       camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      fitScale: !<Vec3> {x: 0.670000, y: 1.000000, z: 0.840000}
+      fitOffset: !<Vec3> {x: -25.000000, y: 0.000000, z: -240.000000}
   ScriptTypes:
     "":
       {}

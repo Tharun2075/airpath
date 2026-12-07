@@ -37,6 +37,12 @@ export class DemoTimeline extends BaseScriptComponent {
   @hint("Root moved for the habits turn and the close push-in (stands in for the head)")
   turnRoot: SceneObject
   @input camera: SceneObject
+  @input
+  @hint("Demo only: room scale so the model walls meet the preview room walls")
+  fitScale: vec3 = new vec3(1, 1, 1)
+  @input
+  @hint("Demo only: room offset (cm) so the model walls meet the preview room walls")
+  fitOffset: vec3 = new vec3(0, 0, 0)
 
   private t0 = -1
   private fired: { [k: string]: boolean } = {}
@@ -46,6 +52,9 @@ export class DemoTimeline extends BaseScriptComponent {
 
   onAwake(): void {
     if (!this.demoMode) return
+    const rt = this.room.getTransform()
+    rt.setLocalScale(this.fitScale)
+    rt.setLocalPosition(rt.getLocalPosition().add(this.fitOffset))
     this.createEvent("UpdateEvent").bind(() => this.onUpdate())
   }
 
